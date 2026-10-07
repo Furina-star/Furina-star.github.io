@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Michael Lorenz Bello, a Computer Science student specializing in data science and machine learning. Furina-themed, built with HTML and CSS only."
+    />
+    <meta name="theme-color" content="#08122b" />
+    <title>Michael Bello | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Nunito+Sans:wght@400;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#resume">Resume</a></li>
+          <li><a class="nav__link" href="#projects">Projects</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+          <li><a class="nav__link" href="#credits">Credits</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section id="home" class="hero" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <div class="hero__id">
+            <img
+              class="hero__avatar"
+              src="assets/images/profile-furina.webp"
+              width="700"
+              height="828"
+              alt="Anime-style illustration of Furina smiling with one eye closed, wearing a blue top hat"
+            />
+            <div>
+              <h1 id="hero-title" class="hero__title">Michael Lorenz Bello</h1>
+              <p class="hero__role">
+                Computer Science student &middot; Data science &amp; machine
+                learning
+              </p>
+            </div>
+          </div>
+          <p class="hero__intro">
+            I build AI-driven apps that do something you can see and hear: bots
+            that scout opponents, cameras that describe the room, models that
+            tell fan art apart. I'm open to freelance work in data annotation
+            and data analysis.
+          </p>
+          <p class="hero__actions">
+            <a class="btn btn--primary" href="#projects">See my projects</a>
+            <a class="btn btn--outline" href="#contact">Contact me</a>
+          </p>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true"></div>
+
+      <!-- RESUME -->
+      <section
+        id="resume"
+        class="section section--resume"
+        aria-labelledby="resume-title"
+      >
+        <div class="section__inner">
+          <h2 id="resume-title" class="section__title">Resume</h2>
+
+          <div class="resume">
+            <div class="resume__stack">
+              <div class="panel">
+                <h3 class="panel__title">Education</h3>
+                <ol class="timeline">
+                  <li class="timeline__item">
+                    <p class="timeline__date">
+                      August 2023 &ndash; Present (expected 2027)
+                    </p>
+                    <h4 class="timeline__name">
+                      University of Northern Philippines, Vigan City
+                    </h4>
+                    <p>Bachelor of Science in Computer Science</p>
+                  </li>
+                  <li class="timeline__item">
+                    <p class="timeline__date">June 2021 &ndash; March 2023</p>
+                    <h4 class="timeline__name">
+                      Lagro High School, Lagro, Quezon City
+                    </h4>
+                    <p>TVL Track, Computer Programming Strand</p>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="panel">
+                <h3 class="panel__title">Languages</h3>
+                <p>
+                  <strong>Filipino</strong> &ndash; native<br /><strong
+                    >English</strong
+                  >
+                  &ndash; proficient
+                </p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel__title">Skills</h3>
+              <h4 class="panel__label">Programming</h4>
+              <ul class="tags">
+                <li>Python</li>
+                <li>Java</li>
+                <li>Dart / Flutter</li>
+                <li>Rust</li>
+                <li>SQL</li>
+              </ul>
+              <h4 class="panel__label">Data &amp; AI</h4>
+              <ul class="tags">
+                <li>Machine learning &amp; neural networks</li>
+                <li>Data analysis &amp; data science</li>
+                <li>Image classification (computer vision)</li>
+              </ul>
+              <h4 class="panel__label">Tools</h4>
+              <ul class="tags">
+                <li>Git &amp; GitHub</li>
+                <li>Discord bot development</li>
+              </ul>
+            </div>
+
+            <div class="panel panel--full">
+              <h3 class="panel__title">Awards &amp; certificates</h3>
+              <ul class="awards">
+                <li class="awards__item awards__item--text">
+                  <h4 class="awards__name">
+                    Academic Excellence Award (Silver)
+                  </h4>
+                  <p class="awards__meta">
+                    University of Northern Philippines, 2025&ndash;2026
+                  </p>
+                </li>
+
+                <li class="awards__item">
+                  <h4 class="awards__name">
+                    Introduction to AI Literacy and Responsible Use
+                  </h4>
+                  <p class="awards__meta">
+                    Micro-credentials course, Mapúa University in collaboration
+                    with Arizona State University. Issued 14 September 2026.
+                  </p>
+                  <img
+                    class="awards__image"
+                    src="assets/images/cert-ai-literacy.webp"
+                    width="796"
+                    height="555"
+                    loading="lazy"
+                    alt="Certificate of completion for Introduction to AI Literacy and Responsible Use, issued to Michael Lorenz Bello on 14 September 2026"
+                  />
+                  <p>
+                    <a
+                      href="https://drive.google.com/file/d/1_sdeO4m0F4Kw8qk-XHEICE1KxCgxhjqt/view?usp=sharing"
+                      target="_blank"
+                      rel="noopener"
+                      >View the AI literacy certificate on Google Drive</a
+                    >
+                  </p>
+                </li>
+
+                <li class="awards__item">
+                  <h4 class="awards__name">
+                    Code Smarter: A Beginner's Guide to Programming Practices
+                  </h4>
+                  <p class="awards__meta">
+                    Certificate of participation, seminar and training workshop
+                    held at the UNP Hostel on November 27, 2024.
+                  </p>
+                  <img
+                    class="awards__image"
+                    src="assets/images/cert-unp-participation.webp"
+                    width="1200"
+                    height="848"
+                    loading="lazy"
+                    alt="Certificate of participation presented to Michael Lorenz B. Bello for the Code Smarter programming seminar on November 27, 2024"
+                  />
+                  <p>
+                    <a
+                      href="https://drive.google.com/file/d/11SqjhlgYGpPtf5fvvETwW56RCxZcViKd/view?usp=sharing"
+                      target="_blank"
+                      rel="noopener"
+                      >View the seminar certificate on Google Drive</a
+                    >
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true"></div>
+
+      <!-- PROJECTS -->
+      <section
+        id="projects"
+        class="section section--projects"
+        aria-labelledby="projects-title"
+      >
+        <div class="section__inner">
+          <h2 id="projects-title" class="section__title">Projects</h2>
+          <p class="section__lead">
+            Four projects from my GitHub, from a neural-network Discord bot to a
+            Rust search tool that checks about 23 million Minecraft seeds per
+            second.
+          </p>
+
+          <article class="project">
+            <figure class="project__media">
+              <img
+                src="assets/images/proj-lol-postgame.webp"
+                width="609"
+                height="441"
+                loading="lazy"
+                alt="Discord message from the bot showing a postgame report with champion, KDA, damage, gold, vision score and a written verdict"
+              />
+              <figcaption class="project__caption">
+                The /postgame command in Discord, run on my own account.
+              </figcaption>
+            </figure>
+            <div class="project__body">
+              <h3 class="project__title">
+                League of Legends Analyst Discord Bot
+              </h3>
+              <ul class="tags">
+                <li>Python</li>
+                <li>TensorFlow</li>
+                <li>Riot Games API</li>
+              </ul>
+              <p>
+                Furina is a Discord bot that predicts live win probability with
+                a neural network and builds an enemy-team dossier.
+                <strong>/scout</strong> lists each opponent's rank, win rate,
+                runes, mastery and playstyle tags.
+                <strong>/postgame</strong> sums up a finished match and ends
+                with a verdict written in Furina's voice.
+              </p>
+              <p>
+                <a
+                  class="btn btn--outline"
+                  href="https://github.com/Furina-star/League-of-Legends-Analyst-Discord-bot"
+                  target="_blank"
+                  rel="noopener"
+                  >View the bot on GitHub</a
+                >
+              </p>
+            </div>
+          </article>
+
+          <article class="project project--flip">
+            <figure class="project__media project__media--phone">
+              <img
+                src="assets/images/proj-accessibility-lens.webp"
+                width="700"
+                height="1594"
+                loading="lazy"
+                alt="Accessibility Lens app on a phone showing a live camera view of a laptop keyboard, with a Ready status and the text Tap anywhere to interact"
+              />
+              <figcaption class="project__caption">
+                The camera screen, ready to narrate.
+              </figcaption>
+            </figure>
+            <div class="project__body">
+              <h3 class="project__title">Accessibility Lens</h3>
+              <ul class="tags">
+                <li>Dart</li>
+                <li>Flutter</li>
+                <li>Google ML Kit</li>
+              </ul>
+              <p>
+                A camera app that narrates the world for visually impaired
+                users. Point it at an object and it speaks out loud, like
+                &ldquo;a red coffee mug on a wooden table.&rdquo; It can also
+                read street signs and medicine labels.
+              </p>
+              <p>
+                <a
+                  class="btn btn--outline"
+                  href="https://github.com/Furina-star/Accessibility-Lens"
+                  target="_blank"
+                  rel="noopener"
+                  >View the app on GitHub</a
+                >
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <figure class="project__media">
+              <img
+                src="assets/images/proj-furina-classifier.webp"
+                width="743"
+                height="450"
+                loading="lazy"
+                alt="Furina Fanart Sorter web app with an upload box that accepts JPG, JPEG, PNG and WEBP images"
+              />
+              <figcaption class="project__caption">
+                Drop in an image and the model answers: Furina or not.
+              </figcaption>
+            </figure>
+            <div class="project__body">
+              <h3 class="project__title">Furina Fanart Image Classifier</h3>
+              <ul class="tags">
+                <li>Python</li>
+                <li>CNN</li>
+                <li>Computer vision</li>
+                <li>Streamlit</li>
+              </ul>
+              <p>
+                A web app that checks whether an uploaded artwork is Furina or
+                not. The model is a convolutional neural network that reached
+                high classification accuracy.
+              </p>
+              <p>
+                <a
+                  class="btn btn--outline"
+                  href="https://github.com/Furina-star/Furina-Fanart-Image-Classifier"
+                  target="_blank"
+                  rel="noopener"
+                  >View the classifier on GitHub</a
+                >
+              </p>
+            </div>
+          </article>
+
+          <article class="project project--flip">
+            <figure class="project__media">
+              <img
+                src="assets/images/proj-mc-seed-finder.webp"
+                width="1100"
+                height="620"
+                loading="lazy"
+                alt="Command prompt output from mc-seed-finder showing a search of 100 billion seeds and three confirmed matches with swamp hut coordinates"
+              />
+              <figcaption class="project__caption">
+                A search of 100 billion seeds finishing in about 72 minutes.
+              </figcaption>
+            </figure>
+            <div class="project__body">
+              <h3 class="project__title">mc-seed-finder</h3>
+              <ul class="tags">
+                <li>Rust</li>
+                <li>Rayon</li>
+                <li>Command line</li>
+              </ul>
+              <p>
+                A Minecraft seed structure finder written in Rust. It scans
+                seeds for clusters of four swamp huts around one AFK spot, then
+                confirms the biome at every hut. On 16 threads it checks about
+                23 million seeds per second; in the run above, 3 of 437
+                candidates passed.
+              </p>
+              <p>
+                <a
+                  class="btn btn--outline"
+                  href="https://github.com/Furina-star/mc-seed-finder"
+                  target="_blank"
+                  rel="noopener"
+                  >View the finder on GitHub</a
+                >
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true"></div>
+
+      <!-- ABOUT -->
+      <section
+        id="about"
+        class="section section--about"
+        aria-labelledby="about-title"
+      >
+        <div class="section__inner">
+          <div class="panel panel--wide">
+            <h2 id="about-title" class="section__title">About me</h2>
+            <p>
+              I'm a third-year Computer Science student at the University of
+              Northern Philippines, working toward a career in software
+              development with a focus on data science and machine learning.
+            </p>
+            <p>
+              I like projects where a program does something visible: a bot that
+              scouts opponents, a camera that describes a room, an app that
+              decides whether a drawing is Furina. I also build tools for games
+              I play, like League of Legends and Minecraft.
+            </p>
+            <p>
+              This site is dressed as Furina's stage because she is my favorite
+              character from Genshin Impact, and her name is on my GitHub
+              account too.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true"></div>
+
+      <!-- CONTACT -->
+      <section
+        id="contact"
+        class="section section--contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="section__inner">
+          <div class="panel panel--wide">
+            <h2 id="contact-title" class="section__title">Contact me</h2>
+            <p>
+              For freelance data annotation, data analysis, or just a hello,
+              write to me or find me on GitHub.
+            </p>
+            <address class="contact">
+              <dl class="contact__list">
+                <div class="contact__row">
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:bellomichael964@gmail.com"
+                      >bellomichael964@gmail.com</a
+                    >
+                  </dd>
+                </div>
+                <div class="contact__row">
+                  <dt>Second email</dt>
+                  <dd>
+                    <a href="mailto:hidenoritabata755@gmail.com"
+                      >hidenoritabata755@gmail.com</a
+                    >
+                  </dd>
+                </div>
+                <div class="contact__row">
+                  <dt>GitHub</dt>
+                  <dd>
+                    <a
+                      href="https://github.com/Furina-star"
+                      target="_blank"
+                      rel="noopener"
+                      >github.com/Furina-star</a
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </address>
+          </div>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true"></div>
+
+      <!-- CREDITS -->
+      <section
+        id="credits"
+        class="section section--credits"
+        aria-labelledby="credits-title"
+      >
+        <div class="section__inner">
+          <h2 id="credits-title" class="section__title">Art credits</h2>
+          <p class="section__lead">
+            Furina and the world of Genshin Impact belong to HoYoverse. The
+            artwork on this site is fan art made by other artists, and every
+            piece belongs to its creator. It appears here in a non-commercial
+            portfolio, with credit given wherever the artist is known.
+          </p>
+
+          <h3 class="credits__heading">Banners on laptops and tablets</h3>
+          <ul class="credits">
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/bg-fountain-night.webp"
+                  width="1920"
+                  height="906"
+                  loading="lazy"
+                  alt="Fan art of Furina running along a fountain at night in front of a glowing opera house"
+                />
+                <figcaption>
+                  <strong>Home banner.</strong> Furina running along a fountain
+                  at night, in front of a glowing opera house. Art by
+                  anna_drw01.
+                </figcaption>
+              </figure>
+            </li>
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/bg-aquarium.webp"
+                  width="1920"
+                  height="902"
+                  loading="lazy"
+                  alt="Fan art of Furina sitting in a chair reading, with a giant aquarium window behind her"
+                />
+                <figcaption>
+                  <strong>Resume banner.</strong> Furina reading in a chair
+                  beside a giant aquarium window. Art by anna_drw01.
+                </figcaption>
+              </figure>
+            </li>
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/bg-projects-tea.webp"
+                  width="1920"
+                  height="1152"
+                  loading="lazy"
+                  alt="Fan art of Furina smiling and holding a porcelain teacup in a dark blue room"
+                />
+                <figcaption>
+                  <strong>Projects banner.</strong> Furina smiling with a
+                  porcelain teacup in a dark blue room. Artist unknown.
+                </figcaption>
+              </figure>
+            </li>
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/bg-bubbles.webp"
+                  width="1920"
+                  height="1108"
+                  loading="lazy"
+                  alt="Fan art of Furina in a blue top hat surrounded by glowing bubbles in an opera hall"
+                />
+                <figcaption>
+                  <strong>About banner.</strong> Furina in a blue top hat among
+                  glowing bubbles in an opera hall. Artist unknown.
+                </figcaption>
+              </figure>
+            </li>
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/bg-library.webp"
+                  width="1920"
+                  height="1201"
+                  loading="lazy"
+                  alt="Fan art of Furina sitting on a sofa in a cluttered library with a gramophone, clock and globe"
+                />
+                <figcaption>
+                  <strong>Contact banner.</strong> Furina on a sofa in a
+                  cluttered library with a gramophone, a clock and a globe. Art
+                  by Melt.
+                </figcaption>
+              </figure>
+            </li>
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/profile-furina.webp"
+                  width="700"
+                  height="828"
+                  loading="lazy"
+                  alt="Fan art portrait of Furina smiling with one eye closed"
+                />
+                <figcaption>
+                  <strong>Avatar.</strong> Portrait of Furina smiling with one
+                  eye closed. Artist unknown.
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <h3 class="credits__heading">Backgrounds on phones</h3>
+          <ul class="credits credits--tall">
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/m-hero-jellyfish.webp"
+                  width="1167"
+                  height="2000"
+                  loading="lazy"
+                  alt="Fan art of Furina floating underwater with her eyes closed, among jellyfish and rays of light"
+                />
+                <figcaption>
+                  <strong>Home, on phones.</strong> Furina floating underwater
+                  among jellyfish and rays of light. Artist unknown.
+                </figcaption>
+              </figure>
+            </li>
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/m-resume-underwater.webp"
+                  width="900"
+                  height="1801"
+                  loading="lazy"
+                  alt="Fan art close-up of Furina underwater with tears in her eyes, surrounded by bubbles and ice shards"
+                />
+                <figcaption>
+                  <strong>Resume, on phones.</strong> Close-up of Furina
+                  underwater with tears in her eyes, among bubbles and ice
+                  shards. Art by pochimaru (marumaru wanwan).
+                </figcaption>
+              </figure>
+            </li>
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/m-projects-closeup.webp"
+                  width="757"
+                  height="1500"
+                  loading="lazy"
+                  alt="Fan art close-up of Furina in a blue top hat with a finger at her lips, on a deep blue background"
+                />
+                <figcaption>
+                  <strong>Projects, on phones.</strong> Close-up of Furina in a
+                  blue top hat with a finger at her lips, on a deep blue
+                  background. Artist unknown.
+                </figcaption>
+              </figure>
+            </li>
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/m-about-stage.webp"
+                  width="720"
+                  height="1280"
+                  loading="lazy"
+                  alt="Fan art of Furina standing on a flooded stage in a beam of light, holding a sword and touching her hat"
+                />
+                <figcaption>
+                  <strong>About, on phones.</strong> Furina standing on a
+                  flooded stage in a beam of light, holding a sword. Artist
+                  unknown.
+                </figcaption>
+              </figure>
+            </li>
+            <li class="credits__item">
+              <figure class="credits__figure">
+                <img
+                  src="assets/images/m-contact-pond.webp"
+                  width="736"
+                  height="1135"
+                  loading="lazy"
+                  alt="Fan art of Furina kneeling in a ring of water ripples in a dark room, with a single light glowing on her"
+                />
+                <figcaption>
+                  <strong>Contact, on phones.</strong> Furina kneeling in a ring
+                  of water ripples in a dark room. Artist unknown.
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <p class="section__note">
+            Artists who would like a credit added or an image removed can write
+            to
+            <a href="mailto:bellomichael964@gmail.com"
+              >bellomichael964@gmail.com</a
+            >.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Michael Lorenz Bello. Built with HTML and CSS only.</p>
+      <p>
+        Fan-made, non-commercial site. Genshin Impact and Furina are trademarks
+        and copyrights of HoYoverse. This site is not affiliated with or
+        endorsed by HoYoverse.
+      </p>
+    </footer>
+  </body>
+</html>
