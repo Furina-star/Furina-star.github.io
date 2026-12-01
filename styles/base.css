@@ -1,0 +1,305 @@
+/* Page basics, square scrollbars, flat controls, header bar, panels, tags, and status badges. */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  font: 13px/1.6 'JetBrainsMono Nerd Font Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  color: var(--fg);
+  background: var(--chrome);
+  font-variant-ligatures: none;
+}
+
+/* Slim square scrollbar thumb on a clear track, blue under pointer. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  background-color: var(--thumb);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--blue);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 6px 12px;
+  background: var(--blue);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 8px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-size: 13px;
+}
+
+p,
+pre {
+  margin: 0;
+}
+
+b,
+strong {
+  font-weight: 700;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.dim {
+  color: var(--fg-dim);
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Flat square controls without borders or rounded corners. */
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+}
+
+.btn,
+select,
+input {
+  background: var(--control);
+  padding: 3px 10px;
+  min-height: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+select,
+summary {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .btn:hover,
+  select:hover {
+    background: var(--bg-hl);
+    text-decoration: none;
+  }
+}
+
+.btn.on,
+.btn.active,
+.btn.primary {
+  background: var(--blue);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .btn.on:hover,
+  .btn.active:hover,
+  .btn.primary:hover {
+    background: var(--blue);
+    filter: brightness(1.06);
+  }
+}
+
+.btn.sq {
+  width: 28px;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+.row,
+.seg,
+.field {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.row {
+  gap: 8px;
+}
+
+.seg {
+  gap: 2px;
+}
+
+.field {
+  gap: 6px;
+}
+
+/* Top terminal prompt header inside the scrollable view pane. */
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-weight: 700;
+  color: var(--blue);
+  margin-right: 4px;
+}
+
+#titleText {
+  display: inline-block;
+  max-width: min(28ch, 55vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+  vertical-align: bottom;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* Flat tonal panels, tags, and status badges separated strictly by fills and spacing. */
+.panel {
+  background: var(--panel);
+  padding: 12px 14px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.panel-title {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag {
+  background: var(--control);
+  color: var(--fg-dim);
+  padding: 1px 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-live {
+  background: var(--tint-hit);
+  color: var(--green);
+}
+
+.badge-wip {
+  background: var(--tint-loaded);
+  color: var(--cyan);
+}
+
+.badge-muted {
+  background: var(--control);
+  color: var(--fg-dim);
+}
+
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-bar h2 {
+  color: var(--blue);
+  font-weight: 700;
+}

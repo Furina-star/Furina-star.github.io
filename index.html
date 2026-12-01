@@ -1,677 +1,715 @@
 <!doctype html>
-<html lang="en">
+<!-- Portfolio of Michael Lorenz Bello modeled on the hyprpage terminal shell. -->
+<html lang="en" data-theme="dark" data-palette="tokyo" data-wallpaper="ridges" data-intro="wait">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio of Michael Lorenz Bello, a Computer Science student specializing in data science and machine learning. Furina-themed, built with HTML and CSS only."
+      content="Portfolio of Michael Lorenz Bello — Computer Science student building Rust systems, WebAssembly tools, and applied machine learning."
     />
-    <meta name="theme-color" content="#08122b" />
-    <title>Michael Bello | Portfolio</title>
+    <meta name="theme-color" content="#16161e" />
+    <title>Michael Bello · Portfolio</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a1b26'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%237aa2f7'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%239ece6a'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%23e0af68'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%237dcfff'/%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Nunito+Sans:wght@400;600&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Apply stored theme, palette, and wallpaper synchronously before first paint.
+      (function () {
+        var root = document.documentElement;
+        var palettes = ['tokyo', 'catppuccin', 'gruvbox', 'nord', 'rosepine', 'dracula', 'everforest', 'kanagawa', 'solarized', 'one', 'flexoki'];
+        var wallpapers = ['ridges', 'frames', 'tiles', 'stars', 'contours'];
+        try {
+          var t = localStorage.getItem('portfolio.theme');
+          var p = localStorage.getItem('portfolio.palette');
+          var w = localStorage.getItem('portfolio.wallpaper');
+          if (t === 'dark' || t === 'light') root.dataset.theme = t;
+          if (palettes.indexOf(p) !== -1) root.dataset.palette = p;
+          if (wallpapers.indexOf(w) !== -1) root.dataset.wallpaper = w;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/palettes.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/shell.css" />
+    <link rel="stylesheet" href="styles/views.css" />
+    <link rel="stylesheet" href="styles/motion.css" />
+    <link rel="stylesheet" href="styles/touch.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main-view">Skip to content</a>
 
-    <header class="site-header">
-      <nav class="nav" aria-label="Main navigation">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="#resume">Resume</a></li>
-          <li><a class="nav__link" href="#projects">Projects</a></li>
-          <li><a class="nav__link" href="#about">About</a></li>
-          <li><a class="nav__link" href="#contact">Contact</a></li>
-          <li><a class="nav__link" href="#credits">Credits</a></li>
-        </ul>
-      </nav>
-    </header>
+    <!-- Shared SVG tile pattern for the frames wallpaper and thumbnail preview. -->
+    <svg class="wp-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <pattern id="wp-tile" width="40" height="30" patternUnits="userSpaceOnUse">
+          <rect class="wp-cell" x="1" y="1" width="8" height="8" rx="1.5" />
+          <rect class="wp-sky" x="11" y="1" width="8" height="8" rx="1.5" />
+          <rect class="wp-load" x="21" y="1" width="8" height="8" rx="1.5" />
+          <rect class="wp-sky" x="31" y="1" width="8" height="8" rx="1.5" />
+          <rect class="wp-sky" x="1" y="11" width="8" height="8" rx="1.5" />
+          <rect class="wp-hit" x="11" y="11" width="8" height="8" rx="1.5" />
+          <rect class="wp-sky" x="21" y="11" width="8" height="8" rx="1.5" />
+          <rect class="wp-cell" x="31" y="11" width="8" height="8" rx="1.5" />
+          <rect class="wp-cell" x="1" y="21" width="8" height="8" rx="1.5" />
+          <rect class="wp-sky" x="11" y="21" width="8" height="8" rx="1.5" />
+          <rect class="wp-sky" x="21" y="21" width="8" height="8" rx="1.5" />
+          <rect class="wp-miss" x="31" y="21" width="8" height="8" rx="1.5" />
+        </pattern>
+      </defs>
+    </svg>
 
-    <main id="main">
-      <!-- HERO -->
-      <section id="home" class="hero" aria-labelledby="hero-title">
-        <div class="hero__content">
-          <div class="hero__id">
-            <img
-              class="hero__avatar"
-              src="assets/images/profile-furina.webp"
-              width="700"
-              height="828"
-              alt="Anime-style illustration of Furina smiling with one eye closed, wearing a blue top hat"
-            />
-            <div>
-              <h1 id="hero-title" class="hero__title">Michael Lorenz Bello</h1>
-              <p class="hero__role">
-                Computer Science student &middot; Data science &amp; machine
-                learning
-              </p>
+    <!-- Five drawn SVG wallpapers styled by the active theme and palette tokens. -->
+    <div class="wallpaper" aria-hidden="true">
+      <svg class="wp-ridges" viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice">
+        <g id="art-ridges">
+          <rect class="wp-sky" width="160" height="90" />
+          <circle class="wp-sun" cx="128" cy="20" r="9" />
+          <path class="wp-far" d="M0 62 L28 34 L52 56 L82 26 L118 60 L138 46 L160 62 V90 H0Z" />
+          <path class="wp-mid" d="M0 74 L36 54 L64 72 L100 50 L132 74 L160 60 V90 H0Z" />
+          <path class="wp-near" d="M0 84 L44 72 L88 84 L124 70 L160 82 V90 H0Z" />
+        </g>
+      </svg>
+      <svg class="wp-frames" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice">
+        <g id="art-frames">
+          <rect class="wp-near" width="160" height="90" />
+          <rect width="160" height="90" fill="url(#wp-tile)" />
+        </g>
+      </svg>
+      <svg class="wp-tiles" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice">
+        <g id="art-tiles">
+          <rect class="wp-sky" width="160" height="90" />
+          <rect class="wp-load" x="3" y="3" width="52" height="84" />
+          <rect class="wp-near" x="3" y="3" width="52" height="3.4" />
+          <rect class="wp-sun" x="4.4" y="4.2" width="4" height="1" />
+          <rect class="wp-far" fill-opacity="0.55" x="57" y="3" width="50" height="41" />
+          <rect class="wp-near" x="57" y="3" width="50" height="3.4" />
+          <rect class="wp-sun" x="58.4" y="4.2" width="4" height="1" />
+          <rect class="wp-hit" x="57" y="46" width="50" height="41" />
+          <rect class="wp-near" x="57" y="46" width="50" height="3.4" />
+          <rect class="wp-sun" x="58.4" y="47.2" width="4" height="1" />
+          <rect class="wp-miss" x="109" y="3" width="48" height="26" />
+          <rect class="wp-near" x="109" y="3" width="48" height="3.4" />
+          <rect class="wp-sun" x="110.4" y="4.2" width="4" height="1" />
+          <rect class="wp-far" fill-opacity="0.55" x="109" y="31" width="48" height="56" />
+          <rect class="wp-near" x="109" y="31" width="48" height="3.4" />
+          <rect class="wp-sun" x="110.4" y="32.2" width="4" height="1" />
+        </g>
+      </svg>
+      <svg class="wp-stars" viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice">
+        <g id="art-stars">
+          <rect class="wp-sky" width="160" height="90" />
+          <path class="wp-star" d="M139.8 38.9h0.4v0.4h-0.4zM30.9 8.4h0.6v0.6h-0.6zM57.7 0.4h0.3v0.3h-0.3zM82 6.3h0.4v0.4h-0.4zM123 5.3h0.3v0.3h-0.3zM0 58h0.3v0.3h-0.3zM125.6 2.6h0.4v0.4h-0.4zM42.5 38.5h0.3v0.3h-0.3zM63.8 8.7h0.6v0.6h-0.6zM33 52.8h0.6v0.6h-0.6zM30 55.6h0.4v0.4h-0.4zM34.2 36.4h0.6v0.6h-0.6zM155.3 19.9h0.4v0.4h-0.4zM82 23.2h0.3v0.3h-0.3zM149.7 2.9h0.3v0.3h-0.3zM16.4 22.5h0.6v0.6h-0.6zM46.4 48.1h0.3v0.3h-0.3zM32.5 17.4h0.3v0.3h-0.3zM112.2 13.4h0.4v0.4h-0.4zM39.8 21.6h0.4v0.4h-0.4zM85.8 13.4h0.4v0.4h-0.4zM86.1 51.3h0.3v0.3h-0.3zM0.8 15.3h0.3v0.3h-0.3zM11.6 25.4h0.6v0.6h-0.6zM56.7 4.3h0.4v0.4h-0.4zM28 42.6h0.3v0.3h-0.3zM62 12.5h0.6v0.6h-0.6zM146.6 37.4h0.3v0.3h-0.3zM69.4 43.1h0.4v0.4h-0.4zM73 32.6h0.6v0.6h-0.6zM147.8 37.4h0.4v0.4h-0.4zM60.5 52.4h0.3v0.3h-0.3zM23.1 23.4h0.4v0.4h-0.4zM14.8 27.5h0.6v0.6h-0.6zM17.1 22.7h0.6v0.6h-0.6zM145.3 24.4h0.6v0.6h-0.6zM33 26.8h0.4v0.4h-0.4zM3.7 25.6h0.3v0.3h-0.3zM103.5 56.4h0.3v0.3h-0.3zM105.3 48.6h0.3v0.3h-0.3zM71.1 5.5h0.4v0.4h-0.4zM33.4 5.6h0.4v0.4h-0.4zM49.6 30h0.4v0.4h-0.4z" />
+          <path class="wp-star" fill-opacity="0.7" d="M28 44h0.4v0.4h-0.4zM30.9 23.7h0.3v0.3h-0.3zM25.7 52.7h0.3v0.3h-0.3zM21.2 49.3h0.3v0.3h-0.3zM20.9 35h0.6v0.6h-0.6zM54.2 49h0.3v0.3h-0.3zM131.6 9.3h0.3v0.3h-0.3zM109 55.4h0.3v0.3h-0.3zM67.5 22.8h0.4v0.4h-0.4zM133.7 35.2h0.6v0.6h-0.6zM36.5 44.4h0.4v0.4h-0.4zM68 8.8h0.3v0.3h-0.3zM152.2 8.6h0.6v0.6h-0.6zM5.6 15.4h0.6v0.6h-0.6zM95.3 14.9h0.3v0.3h-0.3zM122 48.5h0.6v0.6h-0.6zM71.7 15.9h0.3v0.3h-0.3zM2.9 10.5h0.6v0.6h-0.6zM102.6 24.6h0.4v0.4h-0.4zM66.7 26.5h0.6v0.6h-0.6zM135.6 59.7h0.4v0.4h-0.4zM108.9 15.5h0.3v0.3h-0.3zM159 18.7h0.3v0.3h-0.3zM28.9 48.4h0.6v0.6h-0.6zM148.5 12.3h0.4v0.4h-0.4zM12.6 33.3h0.6v0.6h-0.6zM106.1 54.3h0.4v0.4h-0.4zM98.8 10.8h0.4v0.4h-0.4zM103.9 46.3h0.4v0.4h-0.4zM66.6 51.7h0.3v0.3h-0.3zM104.8 20.4h0.3v0.3h-0.3zM56.7 46.3h0.6v0.6h-0.6zM109.2 48.9h0.4v0.4h-0.4zM14.9 21.7h0.3v0.3h-0.3zM99.7 16.6h0.4v0.4h-0.4zM45.8 16.5h0.4v0.4h-0.4zM67.8 52.9h0.3v0.3h-0.3zM30.5 54.9h0.3v0.3h-0.3zM116.8 50.6h0.6v0.6h-0.6zM2.3 34.7h0.4v0.4h-0.4zM85.5 27.4h0.6v0.6h-0.6zM26.4 4.4h0.4v0.4h-0.4zM128.7 31.2h0.4v0.4h-0.4zM91.2 51.2h0.3v0.3h-0.3zM3.1 1.8h0.4v0.4h-0.4zM91.5 10.8h0.4v0.4h-0.4zM133.1 44.2h0.3v0.3h-0.3zM103.7 31.5h0.3v0.3h-0.3zM2.9 7.2h0.3v0.3h-0.3zM136.2 39h0.4v0.4h-0.4zM137.3 28.8h0.6v0.6h-0.6z" />
+          <path class="wp-star" fill-opacity="0.4" d="M57 42.5h0.3v0.3h-0.3zM47.7 1.2h0.3v0.3h-0.3zM120.6 18.6h0.6v0.6h-0.6zM85.8 54.7h0.4v0.4h-0.4zM124.8 57.9h0.6v0.6h-0.6zM134.1 5.5h0.6v0.6h-0.6zM159.7 57.2h0.3v0.3h-0.3zM81.5 40.8h0.3v0.3h-0.3zM13.7 21.3h0.4v0.4h-0.4zM33.2 11.2h0.3v0.3h-0.3zM109.8 10.3h0.6v0.6h-0.6zM129.9 25.8h0.6v0.6h-0.6zM123.3 37.2h0.3v0.3h-0.3zM25.1 11.8h0.3v0.3h-0.3zM95.4 49.1h0.6v0.6h-0.6zM42 54h0.6v0.6h-0.6zM155.2 54h0.3v0.3h-0.3zM53.4 53h0.3v0.3h-0.3zM106 50.4h0.6v0.6h-0.6zM57.2 48.3h0.6v0.6h-0.6zM39.6 61.9h0.4v0.4h-0.4zM91.5 35.7h0.6v0.6h-0.6zM69.1 20.9h0.3v0.3h-0.3zM127.8 0.1h0.6v0.6h-0.6zM17.3 12.2h0.6v0.6h-0.6zM145.7 20.4h0.3v0.3h-0.3zM81 47.4h0.6v0.6h-0.6zM153.4 14.2h0.6v0.6h-0.6zM51.5 21.7h0.4v0.4h-0.4zM151.5 36.2h0.4v0.4h-0.4zM104.5 1.9h0.6v0.6h-0.6zM5.7 6.4h0.6v0.6h-0.6zM50.7 53.5h0.3v0.3h-0.3zM114.5 20.7h0.4v0.4h-0.4zM80.3 45.2h0.4v0.4h-0.4zM14.8 24.6h0.4v0.4h-0.4zM51.8 14h0.6v0.6h-0.6zM44.9 9.6h0.6v0.6h-0.6zM88.3 52.7h0.6v0.6h-0.6zM69.2 56.7h0.6v0.6h-0.6zM90.2 1.8h0.4v0.4h-0.4zM17.2 27.1h0.4v0.4h-0.4zM8.1 18.5h0.6v0.6h-0.6zM154.7 13.2h0.6v0.6h-0.6zM138.4 26.4h0.3v0.3h-0.3zM66.9 9.1h0.6v0.6h-0.6zM11.7 18.7h0.4v0.4h-0.4zM129.9 9h0.6v0.6h-0.6zM54.1 12.4h0.4v0.4h-0.4zM37 20.6h0.3v0.3h-0.3zM155.5 21h0.4v0.4h-0.4zM36.4 27.7h0.6v0.6h-0.6zM101.3 55.9h0.6v0.6h-0.6zM44 23.5h0.4v0.4h-0.4zM40.6 14.3h0.4v0.4h-0.4zM151.7 26.1h0.3v0.3h-0.3z" />
+          <circle class="wp-sun" cx="133" cy="17" r="7.4" />
+          <circle class="wp-sky" cx="129.8" cy="15" r="6.6" />
+          <path class="wp-far" fill-opacity="0.6" d="M0 70L40 56L76 72L118 54L160 69V90H0Z" />
+          <path class="wp-near" d="M0 80L30 73L70 83L110 72L160 82V90H0Z" />
+        </g>
+      </svg>
+      <svg class="wp-contours" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice">
+        <g id="art-contours">
+          <rect class="wp-sky" width="160" height="90" />
+          <path class="wp-load" fill-opacity="0.35" d="M-36 72C-36 33.3 7.4 24.7 35.3 37.6S94.2 63.4 78.7 87S29.1 117.2 -1.9 104.2S-36 89.2 -36 72z" />
+          <path class="wp-load" fill-opacity="0.35" d="M82 18C82 -18 121.2 -26 146.4 -14S199.6 10 185.6 32S140.8 60 112.8 48S82 34 82 18z" />
+          <path class="wp-load" fill-opacity="0.35" d="M-25.5 72C-25.5 39.9 10.6 32.7 33.7 43.4S82.6 64.9 69.7 84.5S28.6 109.5 2.8 98.8S-25.5 86.3 -25.5 72z" />
+          <path class="wp-load" fill-opacity="0.35" d="M91.5 18C91.5 -11.9 124.1 -18.5 145 -8.6S189.1 11.4 177.5 29.6S140.3 52.9 117.1 42.9S91.5 31.3 91.5 18z" />
+          <path class="wp-load" fill-opacity="0.35" d="M-14.9 72C-14.9 46.5 13.7 40.8 32.1 49.3S71 66.3 60.8 81.9S28 101.8 7.6 93.3S-14.9 83.4 -14.9 72z" />
+          <path class="wp-load" fill-opacity="0.35" d="M101 18C101 -5.8 126.9 -11 143.5 -3.1S178.7 12.7 169.4 27.2S139.8 45.7 121.4 37.8S101 28.6 101 18z" />
+          <path class="wp-load" fill-opacity="0.35" d="M-4.4 72C-4.4 53 16.9 48.8 30.6 55.1S59.4 67.8 51.8 79.4S27.5 94.1 12.3 87.8S-4.4 80.4 -4.4 72z" />
+          <path class="wp-load" fill-opacity="0.35" d="M110.6 18C110.6 0.4 129.8 -3.6 142.1 2.3S168.2 14.1 161.3 24.9S139.4 38.6 125.7 32.7S110.6 25.8 110.6 18z" />
+          <path class="wp-load" fill-opacity="0.35" d="M6.2 72C6.2 59.6 20 56.9 29 61S47.8 69.2 42.9 76.8S27 86.4 17.1 82.3S6.2 77.5 6.2 72z" />
+          <path class="wp-load" fill-opacity="0.35" d="M120.1 18C120.1 6.5 132.6 3.9 140.7 7.8S157.7 15.4 153.2 22.5S138.9 31.4 129.9 27.6S120.1 23.1 120.1 18z" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Floating terminal window: left fastfetch pane + active view + bottom tabbar. -->
+    <div class="desk">
+      <div class="win">
+        <div class="win-body">
+          <aside class="pane" aria-label="Profile summary">
+            <div class="ff-prompt"><span>❯</span> fastfetch --profile</div>
+            <pre class="ff-logo" aria-hidden="true">┌─────────────────┐
+│  michael@arch   │
+│  BSCS '27 · PH  │
+└─────────────────┘</pre>
+            <dl class="ff-dl">
+              <dt>name</dt>
+              <dd>Michael Bello</dd>
+              <dt>role</dt>
+              <dd>Systems &amp; ML</dd>
+              <dt>school</dt>
+              <dd>UNP Vigan</dd>
+              <dt>loc</dt>
+              <dd>Philippines</dd>
+              <dt>stack</dt>
+              <dd>Rust · Python · TS</dd>
+              <dt>focus</dt>
+              <dd>WASM · Linux · AI</dd>
+              <dt>status</dt>
+              <dd class="ff-user">Open to work</dd>
+              <dt>github</dt>
+              <dd>
+                <a href="https://github.com/Furina-star" target="_blank" rel="noopener">@Furina-star</a>
+              </dd>
+              <dt>email</dt>
+              <dd><a href="mailto:bellomichael964@gmail.com">bellomichael964</a></dd>
+            </dl>
+            <div class="ff-links">
+              <a class="btn" href="https://github.com/Furina-star" target="_blank" rel="noopener">GitHub profile</a>
+              <button class="btn" type="button" data-action="copy-email">Copy email</button>
             </div>
-          </div>
-          <p class="hero__intro">
-            I build AI-driven apps that do something you can see and hear: bots
-            that scout opponents, cameras that describe the room, models that
-            tell fan art apart. I'm open to freelance work in data annotation
-            and data analysis.
-          </p>
-          <p class="hero__actions">
-            <a class="btn btn--primary" href="#projects">See my projects</a>
-            <a class="btn btn--outline" href="#contact">Contact me</a>
-          </p>
-        </div>
-      </section>
+            <div class="ff-swatches" aria-hidden="true">
+              <span style="background: var(--a-blue)"></span>
+              <span style="background: var(--a-cyan)"></span>
+              <span style="background: var(--a-purple)"></span>
+              <span style="background: var(--a-green)"></span>
+              <span style="background: var(--a-yellow)"></span>
+              <span style="background: var(--a-orange)"></span>
+              <span style="background: var(--a-red)"></span>
+              <span style="background: var(--a-teal)"></span>
+            </div>
+          </aside>
 
-      <div class="wave" aria-hidden="true"></div>
-
-      <!-- RESUME -->
-      <section
-        id="resume"
-        class="section section--resume"
-        aria-labelledby="resume-title"
-      >
-        <div class="section__inner">
-          <h2 id="resume-title" class="section__title">Resume</h2>
-
-          <div class="resume">
-            <div class="resume__stack">
-              <div class="panel">
-                <h3 class="panel__title">Education</h3>
-                <ol class="timeline">
-                  <li class="timeline__item">
-                    <p class="timeline__date">
-                      August 2023 &ndash; Present (expected 2027)
-                    </p>
-                    <h4 class="timeline__name">
-                      University of Northern Philippines, Vigan City
-                    </h4>
-                    <p>Bachelor of Science in Computer Science</p>
-                  </li>
-                  <li class="timeline__item">
-                    <p class="timeline__date">June 2021 &ndash; March 2023</p>
-                    <h4 class="timeline__name">
-                      Lagro High School, Lagro, Quezon City
-                    </h4>
-                    <p>TVL Track, Computer Programming Strand</p>
-                  </li>
-                </ol>
+          <main id="main-view" class="app" tabindex="-1">
+            <header class="top">
+              <div class="row">
+                <h1 class="title">❯ <span id="titleText">michael-bello</span></h1>
+                <span class="badge badge-live">Open to internships &amp; freelance</span>
+                <div class="top-actions">
+                  <a class="btn" href="https://github.com/Furina-star" target="_blank" rel="noopener">GitHub</a>
+                  <a class="btn primary" href="mailto:bellomichael964@gmail.com">Email</a>
+                </div>
               </div>
 
-              <div class="panel">
-                <h3 class="panel__title">Languages</h3>
-                <p>
-                  <strong>Filipino</strong> &ndash; native<br /><strong
-                    >English</strong
-                  >
-                  &ndash; proficient
+              <!-- Shown only below 1100px when the left fastfetch pane collapses. -->
+              <div class="mobile-id">
+                <div class="mobile-id-meta">
+                  <span><strong>Michael Lorenz Bello</strong></span>
+                  <span class="muted">BSCS '27 · UNP Vigan</span>
+                  <span class="muted">Rust · Python · TypeScript/WASM · ML</span>
+                </div>
+              </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section id="view-overview" class="view" role="tabpanel" aria-labelledby="tab-overview">
+              <div class="panel hero-summary">
+                <div class="panel-head">
+                  <h2 class="panel-title">Overview</h2>
+                  <span class="muted">Software, Systems &amp; Applied AI</span>
+                </div>
+                <p class="hero-lead">
+                  Third-year Computer Science student at the University of Northern Philippines (class of 2027). I build fast, verifiable systems in <strong>Rust</strong>, interactive tools in <strong>WebAssembly &amp; TypeScript</strong>, native Linux desktop software, and practical <strong>Python AI</strong> workflows.
                 </p>
+                <div class="card-actions">
+                  <button class="btn primary" type="button" data-goto="projects">Explore projects →</button>
+                  <button class="btn" type="button" data-goto="resume">View resume</button>
+                  <button class="btn" type="button" data-goto="contact">Get in touch</button>
+                </div>
               </div>
-            </div>
 
-            <div class="panel">
-              <h3 class="panel__title">Skills</h3>
-              <h4 class="panel__label">Programming</h4>
-              <ul class="tags">
-                <li>Python</li>
-                <li>Java</li>
-                <li>Dart / Flutter</li>
-                <li>Rust</li>
-                <li>SQL</li>
-              </ul>
-              <h4 class="panel__label">Data &amp; AI</h4>
-              <ul class="tags">
-                <li>Machine learning &amp; neural networks</li>
-                <li>Data analysis &amp; data science</li>
-                <li>Image classification (computer vision)</li>
-              </ul>
-              <h4 class="panel__label">Tools</h4>
-              <ul class="tags">
-                <li>Git &amp; GitHub</li>
-                <li>Discord bot development</li>
-              </ul>
-            </div>
+              <div class="stats">
+                <div class="panel">
+                  <div class="muted">Featured builds</div>
+                  <div class="stat-val">5 + 5</div>
+                  <div class="muted">Rust, WASM, GTK4 &amp; AI</div>
+                </div>
+                <div class="panel">
+                  <div class="muted">Peak throughput</div>
+                  <div class="stat-val">59k req/s</div>
+                  <div class="muted">fast-rs &amp; 23M seeds/s Rayon</div>
+                </div>
+                <div class="panel">
+                  <div class="muted">Live web demos</div>
+                  <div class="stat-val">2 live</div>
+                  <div class="muted">hyprpage &amp; Docbrief</div>
+                </div>
+              </div>
 
-            <div class="panel panel--full">
-              <h3 class="panel__title">Awards &amp; certificates</h3>
-              <ul class="awards">
-                <li class="awards__item awards__item--text">
-                  <h4 class="awards__name">
-                    Academic Excellence Award (Silver)
-                  </h4>
-                  <p class="awards__meta">
-                    University of Northern Philippines, 2025&ndash;2026
+              <div class="section-bar">
+                <h2>Selected Highlights</h2>
+                <button class="btn" type="button" data-goto="projects">All 10 projects →</button>
+              </div>
+
+              <div class="grid-2">
+                <article class="mini-card">
+                  <div class="proj-card-head">
+                    <span class="proj-card-title">hyprpage</span>
+                    <span class="badge badge-live">live demo</span>
+                  </div>
+                  <p>OS page-replacement simulator (FIFO, LRU, LFU, MFU, Clock, OPT) themed as a Hyprland VRAM workspace cache, with a 100,000-list Web Worker lab.</p>
+                  <div class="card-actions">
+                    <a class="btn primary" href="https://furina-star.github.io/hyprpage/" target="_blank" rel="noopener">Live Demo</a>
+                    <a class="btn" href="https://github.com/Furina-star/hyprpage" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </article>
+
+                <article class="mini-card">
+                  <div class="proj-card-head">
+                    <span class="proj-card-title">fast-rs</span>
+                    <span class="badge badge-muted">rust</span>
+                  </div>
+                  <p>Compile-time, FastAPI-inspired async web micro-framework in Rust with procedural macro routing, typed extractors, and automatic OpenAPI /docs.</p>
+                  <div class="card-actions">
+                    <a class="btn" href="https://github.com/Furina-star/fast-rs" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </article>
+
+                <article class="mini-card">
+                  <div class="proj-card-head">
+                    <span class="proj-card-title">kunon</span>
+                    <span class="badge badge-muted">rust · gtk4</span>
+                  </div>
+                  <p>Fast, native Linux manga reader built on Suwayomi-Server with pure Rust and GTK4, dual themes, and keyboard-first reading navigation.</p>
+                  <div class="card-actions">
+                    <a class="btn" href="https://github.com/Furina-star/kunon" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </article>
+
+                <article class="mini-card">
+                  <div class="proj-card-head">
+                    <span class="proj-card-title">mc-seed-finder</span>
+                    <span class="badge badge-muted">rust · cli</span>
+                  </div>
+                  <p>Parallel Minecraft seed searcher in Rust using Rayon. Scans ~23 million seeds/sec on 16 threads for quad swamp-hut clusters and biome matches.</p>
+                  <div class="card-actions">
+                    <a class="btn" href="https://github.com/Furina-star/mc-seed-finder" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section id="view-projects" class="view" role="tabpanel" aria-labelledby="tab-projects" hidden>
+              <div class="section-bar">
+                <h2>Featured Projects (<span id="projCount">5</span>)</h2>
+                <div class="seg" role="group" aria-label="Filter projects by category">
+                  <button class="btn on" type="button" data-action="filter-proj" data-filter="all" aria-pressed="true">All</button>
+                  <button class="btn" type="button" data-action="filter-proj" data-filter="rust" aria-pressed="false">Rust</button>
+                  <button class="btn" type="button" data-action="filter-proj" data-filter="ai-web" aria-pressed="false">AI &amp; Web</button>
+                </div>
+              </div>
+
+              <div class="proj-grid">
+                <article class="proj-card" data-cat="rust ai-web">
+                  <div class="proj-card-head">
+                    <h3 class="proj-card-title">hyprpage</h3>
+                    <span class="badge badge-live">live demo</span>
+                  </div>
+                  <p class="proj-desc">
+                    Operating Systems page-replacement simulator (FIFO, LRU, LFU, MFU, Clock, OPT) modeled as a Hyprland VRAM cache. Features Predict mode, Belady's anomaly scanner, and a Web Worker lab.
                   </p>
-                </li>
+                  <div class="proj-metric">100,000 lists/distribution · 526 E2E checks passing</div>
+                  <ul class="tags">
+                    <li class="tag">Rust</li>
+                    <li class="tag">WebAssembly</li>
+                    <li class="tag">TypeScript</li>
+                    <li class="tag">Web Worker</li>
+                  </ul>
+                  <div class="card-actions">
+                    <a class="btn primary" href="https://furina-star.github.io/hyprpage/" target="_blank" rel="noopener">Live Demo</a>
+                    <a class="btn" href="https://github.com/Furina-star/hyprpage" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </article>
 
-                <li class="awards__item">
-                  <h4 class="awards__name">
-                    Introduction to AI Literacy and Responsible Use
-                  </h4>
-                  <p class="awards__meta">
-                    Micro-credentials course, Mapúa University in collaboration
-                    with Arizona State University. Issued 14 September 2026.
+                <article class="proj-card" data-cat="rust">
+                  <div class="proj-card-head">
+                    <h3 class="proj-card-title">fast-rs</h3>
+                    <span class="badge badge-muted">rust</span>
+                  </div>
+                  <p class="proj-desc">
+                    Compile-time, FastAPI-inspired async web micro-framework in Rust. Shifts routing, typed request extraction, structured HTTP errors, and OpenAPI /docs generation to Rust's type system and proc macros.
                   </p>
-                  <img
-                    class="awards__image"
-                    src="assets/images/cert-ai-literacy.webp"
-                    width="796"
-                    height="555"
-                    loading="lazy"
-                    alt="Certificate of completion for Introduction to AI Literacy and Responsible Use, issued to Michael Lorenz Bello on 14 September 2026"
-                  />
-                  <p>
+                  <div class="proj-metric">59k req/s vs 4.4k req/s FastAPI baseline (oha benchmark)</div>
+                  <ul class="tags">
+                    <li class="tag">Rust</li>
+                    <li class="tag">Tokio</li>
+                    <li class="tag">Proc Macros</li>
+                    <li class="tag">OpenAPI</li>
+                  </ul>
+                  <div class="card-actions">
+                    <a class="btn" href="https://github.com/Furina-star/fast-rs" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </article>
+
+                <article class="proj-card" data-cat="rust">
+                  <div class="proj-card-head">
+                    <h3 class="proj-card-title">kunon</h3>
+                    <span class="badge badge-muted">desktop</span>
+                  </div>
+                  <p class="proj-desc">
+                    Native Linux manga reader built on Suwayomi-Server using pure Rust and GTK4. Designed for fast library browsing, dual dark/light themes, and keyboard-first chapter reading.
+                  </p>
+                  <div class="proj-metric">Pure Rust 2024 + GTK 4.14+ native client</div>
+                  <ul class="tags">
+                    <li class="tag">Rust</li>
+                    <li class="tag">GTK4</li>
+                    <li class="tag">Suwayomi-Server</li>
+                    <li class="tag">Linux</li>
+                  </ul>
+                  <div class="card-actions">
+                    <a class="btn" href="https://github.com/Furina-star/kunon" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </article>
+
+                <article class="proj-card" data-cat="rust">
+                  <div class="proj-card-head">
+                    <h3 class="proj-card-title">mc-seed-finder</h3>
+                    <span class="badge badge-muted">cli</span>
+                  </div>
+                  <p class="proj-desc">
+                    Minecraft seed structure finder written in Rust. Scans seeds for clusters of four swamp huts around a single AFK spot, then confirms the biome at each hut coordinate.
+                  </p>
+                  <div class="proj-metric">~23 million seeds/sec on 16 threads (100B seeds in ~72m)</div>
+                  <ul class="tags">
+                    <li class="tag">Rust</li>
+                    <li class="tag">Rayon</li>
+                    <li class="tag">CLI</li>
+                  </ul>
+                  <div class="card-actions">
+                    <a class="btn" href="https://github.com/Furina-star/mc-seed-finder" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </article>
+
+                <article class="proj-card" data-cat="ai-web">
+                  <div class="proj-card-head">
+                    <h3 class="proj-card-title">Docbrief</h3>
+                    <span class="badge badge-live">live demo</span>
+                  </div>
+                  <p class="proj-desc">
+                    Fast Python web app that reads uploaded documents, web pages, and pasted text, streaming a TL;DR, structured summary, key terms, and citations with follow-up Q&amp;A.
+                  </p>
+                  <div class="proj-metric">Streaming Gemini 2.5 Flash summaries on Streamlit</div>
+                  <ul class="tags">
+                    <li class="tag">Python</li>
+                    <li class="tag">Streamlit</li>
+                    <li class="tag">Gemini 2.5 Flash</li>
+                  </ul>
+                  <div class="card-actions">
+                    <a class="btn primary" href="https://furina-docbrief.streamlit.app/" target="_blank" rel="noopener">Live Demo</a>
+                    <a class="btn" href="https://github.com/Furina-star/docbrief" target="_blank" rel="noopener">GitHub</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="section-bar">
+                <h2>More Work</h2>
+                <span class="muted">Mobile, ML, desktop tooling, and coursework</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="more-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Project</th>
+                      <th scope="col">Summary</th>
+                      <th scope="col">Stack</th>
+                      <th scope="col">Link</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Accessibility Lens</td>
+                      <td>Camera app that narrates objects, street signs, and medicine labels for visually impaired users.</td>
+                      <td>Dart · Flutter · ML Kit</td>
+                      <td><a href="https://github.com/Furina-star/Accessibility-Lens" target="_blank" rel="noopener">GitHub</a></td>
+                    </tr>
+                    <tr>
+                      <td>LoL Analyst Bot</td>
+                      <td>Discord bot predicting live win probability with a neural network plus /scout and /postgame dossiers.</td>
+                      <td>Python · TensorFlow · Riot API</td>
+                      <td><a href="https://github.com/Furina-star/League-of-Legends-Analyst-Discord-bot" target="_blank" rel="noopener">GitHub</a></td>
+                    </tr>
+                    <tr>
+                      <td>ViganGo</td>
+                      <td>Team tourism discovery app helping visitors filter activities, hours, and budgets across Metro Vigan.</td>
+                      <td>Web &amp; Mobile · Team</td>
+                      <td><a href="https://github.com/ljadominguez-png/vigango" target="_blank" rel="noopener">GitHub</a></td>
+                    </tr>
+                    <tr>
+                      <td>furina-dotfiles</td>
+                      <td>Arch Linux + Hyprland desktop setup with Waybar, Rofi, Matugen theming, and Rust/Python daemons.</td>
+                      <td>Arch · Hyprland · Rust · Lua</td>
+                      <td><a href="https://github.com/Furina-star/furina-dotfiles" target="_blank" rel="noopener">GitHub</a></td>
+                    </tr>
+                    <tr>
+                      <td>python-rust-transpiler</td>
+                      <td>Rust transpiler targeting a statically typed Python subset (lexer &amp; diagnostics done; parser next).</td>
+                      <td>Rust 2024 · Compilers</td>
+                      <td><a href="https://github.com/Furina-star/python-rust-transpiler" target="_blank" rel="noopener">GitHub</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- RESUME -->
+            <section id="view-resume" class="view" role="tabpanel" aria-labelledby="tab-resume" hidden>
+              <div class="section-bar">
+                <h2>Resume</h2>
+                <span class="muted">Education, technical stack, and credentials</span>
+              </div>
+
+              <div class="resume-grid">
+                <div class="resume-col">
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3 class="panel-title">Education</h3>
+                    </div>
+                    <ol class="timeline">
+                      <li class="timeline-item">
+                        <div class="timeline-date">August 2023 – Present (expected 2027)</div>
+                        <div class="timeline-name">University of Northern Philippines, Vigan City</div>
+                        <div class="dim">Bachelor of Science in Computer Science</div>
+                      </li>
+                      <li class="timeline-item">
+                        <div class="timeline-date">June 2021 – March 2023</div>
+                        <div class="timeline-name">Lagro High School, Lagro, Quezon City</div>
+                        <div class="dim">TVL Track, Computer Programming Strand</div>
+                      </li>
+                    </ol>
+                  </div>
+
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3 class="panel-title">Languages Spoken</h3>
+                    </div>
+                    <p><strong>Filipino</strong> — native</p>
+                    <p><strong>English</strong> — proficient</p>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-head">
+                    <h3 class="panel-title">Technical Skills</h3>
+                  </div>
+
+                  <div class="skill-group">
+                    <div class="skill-label">Languages</div>
+                    <ul class="tags">
+                      <li class="tag">Rust</li>
+                      <li class="tag">Python</li>
+                      <li class="tag">TypeScript</li>
+                      <li class="tag">SQL</li>
+                      <li class="tag">Java</li>
+                      <li class="tag">Dart</li>
+                    </ul>
+                  </div>
+
+                  <div class="skill-group">
+                    <div class="skill-label">Systems, Desktop &amp; Web</div>
+                    <ul class="tags">
+                      <li class="tag">Tokio</li>
+                      <li class="tag">WebAssembly</li>
+                      <li class="tag">GTK4</li>
+                      <li class="tag">FastAPI</li>
+                      <li class="tag">Flutter</li>
+                      <li class="tag">Linux / Hyprland</li>
+                    </ul>
+                  </div>
+
+                  <div class="skill-group">
+                    <div class="skill-label">AI &amp; Data</div>
+                    <ul class="tags">
+                      <li class="tag">TensorFlow</li>
+                      <li class="tag">Computer Vision (CNN)</li>
+                      <li class="tag">Google ML Kit</li>
+                      <li class="tag">Data Analysis</li>
+                      <li class="tag">Streamlit</li>
+                    </ul>
+                  </div>
+
+                  <div class="skill-group">
+                    <div class="skill-label">Tooling</div>
+                    <ul class="tags">
+                      <li class="tag">Git &amp; GitHub Actions</li>
+                      <li class="tag">PostgreSQL</li>
+                      <li class="tag">Discord Bots</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h3 class="panel-title">Awards &amp; Certificates</h3>
+                </div>
+                <ul class="awards-list">
+                  <li class="award-row">
+                    <div class="award-info">
+                      <span class="award-name">Academic Excellence Award (Silver)</span>
+                      <span class="muted">University of Northern Philippines · 2025–2026</span>
+                    </div>
+                    <span class="badge badge-live">Honors</span>
+                  </li>
+                  <li class="award-row">
+                    <div class="award-info">
+                      <span class="award-name">Introduction to AI Literacy and Responsible Use</span>
+                      <span class="muted">Mapúa University &amp; Arizona State University · 14 September 2026</span>
+                    </div>
                     <a
+                      class="btn"
                       href="https://drive.google.com/file/d/1_sdeO4m0F4Kw8qk-XHEICE1KxCgxhjqt/view?usp=sharing"
                       target="_blank"
                       rel="noopener"
-                      >View the AI literacy certificate on Google Drive</a
-                    >
-                  </p>
-                </li>
-
-                <li class="awards__item">
-                  <h4 class="awards__name">
-                    Code Smarter: A Beginner's Guide to Programming Practices
-                  </h4>
-                  <p class="awards__meta">
-                    Certificate of participation, seminar and training workshop
-                    held at the UNP Hostel on November 27, 2024.
-                  </p>
-                  <img
-                    class="awards__image"
-                    src="assets/images/cert-unp-participation.webp"
-                    width="1200"
-                    height="848"
-                    loading="lazy"
-                    alt="Certificate of participation presented to Michael Lorenz B. Bello for the Code Smarter programming seminar on November 27, 2024"
-                  />
-                  <p>
+                    >Certificate</a>
+                  </li>
+                  <li class="award-row">
+                    <div class="award-info">
+                      <span class="award-name">Code Smarter: A Beginner's Guide to Programming Practices</span>
+                      <span class="muted">UNP Hostel Seminar &amp; Training Workshop · 27 November 2024</span>
+                    </div>
                     <a
+                      class="btn"
                       href="https://drive.google.com/file/d/11SqjhlgYGpPtf5fvvETwW56RCxZcViKd/view?usp=sharing"
                       target="_blank"
                       rel="noopener"
-                      >View the seminar certificate on Google Drive</a
-                    >
-                  </p>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+                    >Certificate</a>
+                  </li>
+                </ul>
+              </div>
+            </section>
 
-      <div class="wave" aria-hidden="true"></div>
+            <!-- CONTACT -->
+            <section id="view-contact" class="view" role="tabpanel" aria-labelledby="tab-contact" hidden>
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Contact</h2>
+                  <span class="badge badge-live">Available</span>
+                </div>
+                <p class="dim">
+                  Open to software engineering internships, Rust/systems or web projects, and freelance data analysis or annotation work. Email is the fastest way to reach me.
+                </p>
+              </div>
 
-      <!-- PROJECTS -->
-      <section
-        id="projects"
-        class="section section--projects"
-        aria-labelledby="projects-title"
-      >
-        <div class="section__inner">
-          <h2 id="projects-title" class="section__title">Projects</h2>
-          <p class="section__lead">
-            Four projects from my GitHub, from a neural-network Discord bot to a
-            Rust search tool that checks about 23 million Minecraft seeds per
-            second.
-          </p>
-
-          <article class="project">
-            <figure class="project__media">
-              <img
-                src="assets/images/proj-lol-postgame.webp"
-                width="609"
-                height="441"
-                loading="lazy"
-                alt="Discord message from the bot showing a postgame report with champion, KDA, damage, gold, vision score and a written verdict"
-              />
-              <figcaption class="project__caption">
-                The /postgame command in Discord, run on my own account.
-              </figcaption>
-            </figure>
-            <div class="project__body">
-              <h3 class="project__title">
-                League of Legends Analyst Discord Bot
-              </h3>
-              <ul class="tags">
-                <li>Python</li>
-                <li>TensorFlow</li>
-                <li>Riot Games API</li>
-              </ul>
-              <p>
-                Furina is a Discord bot that predicts live win probability with
-                a neural network and builds an enemy-team dossier.
-                <strong>/scout</strong> lists each opponent's rank, win rate,
-                runes, mastery and playstyle tags.
-                <strong>/postgame</strong> sums up a finished match and ends
-                with a verdict written in Furina's voice.
-              </p>
-              <p>
-                <a
-                  class="btn btn--outline"
-                  href="https://github.com/Furina-star/League-of-Legends-Analyst-Discord-bot"
-                  target="_blank"
-                  rel="noopener"
-                  >View the bot on GitHub</a
-                >
-              </p>
-            </div>
-          </article>
-
-          <article class="project project--flip">
-            <figure class="project__media project__media--phone">
-              <img
-                src="assets/images/proj-accessibility-lens.webp"
-                width="700"
-                height="1594"
-                loading="lazy"
-                alt="Accessibility Lens app on a phone showing a live camera view of a laptop keyboard, with a Ready status and the text Tap anywhere to interact"
-              />
-              <figcaption class="project__caption">
-                The camera screen, ready to narrate.
-              </figcaption>
-            </figure>
-            <div class="project__body">
-              <h3 class="project__title">Accessibility Lens</h3>
-              <ul class="tags">
-                <li>Dart</li>
-                <li>Flutter</li>
-                <li>Google ML Kit</li>
-              </ul>
-              <p>
-                A camera app that narrates the world for visually impaired
-                users. Point it at an object and it speaks out loud, like
-                &ldquo;a red coffee mug on a wooden table.&rdquo; It can also
-                read street signs and medicine labels.
-              </p>
-              <p>
-                <a
-                  class="btn btn--outline"
-                  href="https://github.com/Furina-star/Accessibility-Lens"
-                  target="_blank"
-                  rel="noopener"
-                  >View the app on GitHub</a
-                >
-              </p>
-            </div>
-          </article>
-
-          <article class="project">
-            <figure class="project__media">
-              <img
-                src="assets/images/proj-furina-classifier.webp"
-                width="743"
-                height="450"
-                loading="lazy"
-                alt="Furina Fanart Sorter web app with an upload box that accepts JPG, JPEG, PNG and WEBP images"
-              />
-              <figcaption class="project__caption">
-                Drop in an image and the model answers: Furina or not.
-              </figcaption>
-            </figure>
-            <div class="project__body">
-              <h3 class="project__title">Furina Fanart Image Classifier</h3>
-              <ul class="tags">
-                <li>Python</li>
-                <li>CNN</li>
-                <li>Computer vision</li>
-                <li>Streamlit</li>
-              </ul>
-              <p>
-                A web app that checks whether an uploaded artwork is Furina or
-                not. The model is a convolutional neural network that reached
-                high classification accuracy.
-              </p>
-              <p>
-                <a
-                  class="btn btn--outline"
-                  href="https://github.com/Furina-star/Furina-Fanart-Image-Classifier"
-                  target="_blank"
-                  rel="noopener"
-                  >View the classifier on GitHub</a
-                >
-              </p>
-            </div>
-          </article>
-
-          <article class="project project--flip">
-            <figure class="project__media">
-              <img
-                src="assets/images/proj-mc-seed-finder.webp"
-                width="1100"
-                height="620"
-                loading="lazy"
-                alt="Command prompt output from mc-seed-finder showing a search of 100 billion seeds and three confirmed matches with swamp hut coordinates"
-              />
-              <figcaption class="project__caption">
-                A search of 100 billion seeds finishing in about 72 minutes.
-              </figcaption>
-            </figure>
-            <div class="project__body">
-              <h3 class="project__title">mc-seed-finder</h3>
-              <ul class="tags">
-                <li>Rust</li>
-                <li>Rayon</li>
-                <li>Command line</li>
-              </ul>
-              <p>
-                A Minecraft seed structure finder written in Rust. It scans
-                seeds for clusters of four swamp huts around one AFK spot, then
-                confirms the biome at every hut. On 16 threads it checks about
-                23 million seeds per second; in the run above, 3 of 437
-                candidates passed.
-              </p>
-              <p>
-                <a
-                  class="btn btn--outline"
-                  href="https://github.com/Furina-star/mc-seed-finder"
-                  target="_blank"
-                  rel="noopener"
-                  >View the finder on GitHub</a
-                >
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <div class="wave" aria-hidden="true"></div>
-
-      <!-- ABOUT -->
-      <section
-        id="about"
-        class="section section--about"
-        aria-labelledby="about-title"
-      >
-        <div class="section__inner">
-          <div class="panel panel--wide">
-            <h2 id="about-title" class="section__title">About me</h2>
-            <p>
-              I'm a third-year Computer Science student at the University of
-              Northern Philippines, working toward a career in software
-              development with a focus on data science and machine learning.
-            </p>
-            <p>
-              I like projects where a program does something visible: a bot that
-              scouts opponents, a camera that describes a room, an app that
-              decides whether a drawing is Furina. I also build tools for games
-              I play, like League of Legends and Minecraft.
-            </p>
-            <p>
-              This site is dressed as Furina's stage because she is my favorite
-              character from Genshin Impact, and her name is on my GitHub
-              account too.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div class="wave" aria-hidden="true"></div>
-
-      <!-- CONTACT -->
-      <section
-        id="contact"
-        class="section section--contact"
-        aria-labelledby="contact-title"
-      >
-        <div class="section__inner">
-          <div class="panel panel--wide">
-            <h2 id="contact-title" class="section__title">Contact me</h2>
-            <p>
-              For freelance data annotation, data analysis, or just a hello,
-              write to me or find me on GitHub.
-            </p>
-            <address class="contact">
-              <dl class="contact__list">
-                <div class="contact__row">
+              <div class="panel">
+                <dl class="contact-dl">
                   <dt>Email</dt>
                   <dd>
-                    <a href="mailto:bellomichael964@gmail.com"
-                      >bellomichael964@gmail.com</a
-                    >
+                    <a href="mailto:bellomichael964@gmail.com">bellomichael964@gmail.com</a>
+                    <button class="btn" type="button" data-action="copy-email">Copy</button>
+                    <span id="copyStatus" class="copy-status" aria-live="polite" hidden>Copied to clipboard</span>
                   </dd>
-                </div>
-                <div class="contact__row">
-                  <dt>Second email</dt>
-                  <dd>
-                    <a href="mailto:hidenoritabata755@gmail.com"
-                      >hidenoritabata755@gmail.com</a
-                    >
-                  </dd>
-                </div>
-                <div class="contact__row">
+
                   <dt>GitHub</dt>
                   <dd>
-                    <a
-                      href="https://github.com/Furina-star"
-                      target="_blank"
-                      rel="noopener"
-                      >github.com/Furina-star</a
-                    >
+                    <a href="https://github.com/Furina-star" target="_blank" rel="noopener">github.com/Furina-star</a>
                   </dd>
-                </div>
-              </dl>
-            </address>
+
+                  <dt>Location</dt>
+                  <dd>Philippines (UTC+8)</dd>
+
+                  <dt>Focus</dt>
+                  <dd>Rust · Python · TypeScript/WASM · Linux · Applied ML</dd>
+                </dl>
+              </div>
+            </section>
+          </main>
+        </div>
+
+        <!-- Bottom terminal tabbar for view switching, shortcut hints, theme toggle, and settings. -->
+        <nav class="tabbar" aria-label="Portfolio views">
+          <div class="seg" role="tablist" aria-label="Sections">
+            <button id="tab-overview" class="btn on" type="button" role="tab" aria-selected="true" data-view="overview">Overview</button>
+            <button id="tab-projects" class="btn" type="button" role="tab" aria-selected="false" data-view="projects">Projects</button>
+            <button id="tab-resume" class="btn" type="button" role="tab" aria-selected="false" data-view="resume">Resume</button>
+            <button id="tab-contact" class="btn" type="button" role="tab" aria-selected="false" data-view="contact">Contact</button>
+          </div>
+          <span class="keys muted">1–4 views · t theme · c palette · s settings</span>
+          <div class="tabbar-right">
+            <button id="themeBtn" class="btn" type="button" data-action="theme-toggle" title="Toggle dark/light theme">Dark</button>
+            <button class="btn" type="button" data-action="settings-open" title="Open appearance settings">Settings</button>
+          </div>
+        </nav>
+      </div>
+
+      <a
+        class="repo"
+        href="https://github.com/Furina-star/Furina-star.github.io"
+        target="_blank"
+        rel="noopener"
+      >Furina-star/Furina-star.github.io</a>
+    </div>
+
+    <!-- Settings modal modeled on hyprpage's Preferences dialog. -->
+    <dialog id="prefsDialog" class="prefs-dialog" aria-labelledby="prefsTitle">
+      <div class="dlg-head">
+        <h2 id="prefsTitle">Settings</h2>
+        <button class="btn sq" type="button" data-action="settings-close" aria-label="Close settings">×</button>
+      </div>
+      <div class="dlg-main">
+        <div class="dlg-menu" role="tablist" aria-label="Settings pages">
+          <button id="dlgTab-look" class="btn on" type="button" role="tab" aria-selected="true" data-dlg-tab="look">Appearance</button>
+          <button id="dlgTab-about" class="btn" type="button" role="tab" aria-selected="false" data-dlg-tab="about">About</button>
+        </div>
+        <div class="dlg-body">
+          <div id="dlgPanel-look" role="tabpanel" aria-labelledby="dlgTab-look">
+            <div class="setting">
+              <span>Theme</span>
+              <div class="seg" role="group" aria-label="Theme">
+                <button class="btn" type="button" data-action="theme-set" data-v="dark">Dark</button>
+                <button class="btn" type="button" data-action="theme-set" data-v="light">Light</button>
+              </div>
+            </div>
+
+            <div class="group">
+              <h3>Palette</h3>
+              <div id="palettes" class="choices" role="group" aria-label="Color palette"></div>
+            </div>
+
+            <div class="group">
+              <h3>Wallpaper</h3>
+              <div id="wallpapers" class="choices" role="group" aria-label="Wallpaper"></div>
+              <p id="wallName" class="muted" aria-live="polite" style="margin-top: 6px"></p>
+            </div>
+
+            <div class="setting">
+              <span>Opening animation</span>
+              <button class="btn" type="button" data-action="intro-replay">Replay</button>
+            </div>
+
+            <div class="setting">
+              <span>Saved preferences</span>
+              <button class="btn" type="button" data-action="prefs-reset">Reset defaults</button>
+            </div>
+          </div>
+
+          <div id="dlgPanel-about" role="tabpanel" aria-labelledby="dlgTab-about" hidden>
+            <h3>Keyboard shortcuts</h3>
+            <dl>
+              <dt><code>1</code> – <code>4</code></dt>
+              <dd>Switch between Overview, Projects, Resume, and Contact</dd>
+              <dt><code>t</code></dt>
+              <dd>Toggle dark or light theme</dd>
+              <dt><code>c</code></dt>
+              <dd>Cycle through the 11 color palettes</dd>
+              <dt><code>s</code></dt>
+              <dd>Open or close Settings</dd>
+              <dt><code>Esc</code></dt>
+              <dd>Close Settings</dd>
+            </dl>
+            <h3>Design</h3>
+            <p class="dim">
+              Built with vanilla HTML, CSS, and ES-module JavaScript, modeled after
+              <a href="https://github.com/Furina-star/hyprpage" target="_blank" rel="noopener">hyprpage</a>.
+              Preferences stay local in your browser's <code>localStorage</code>.
+            </p>
           </div>
         </div>
-      </section>
+      </div>
+    </dialog>
 
-      <div class="wave" aria-hidden="true"></div>
-
-      <!-- CREDITS -->
-      <section
-        id="credits"
-        class="section section--credits"
-        aria-labelledby="credits-title"
-      >
-        <div class="section__inner">
-          <h2 id="credits-title" class="section__title">Art credits</h2>
-          <p class="section__lead">
-            Furina and the world of Genshin Impact belong to HoYoverse. The
-            artwork on this site is fan art made by other artists, and every
-            piece belongs to its creator. It appears here in a non-commercial
-            portfolio, with credit given wherever the artist is known.
-          </p>
-
-          <h3 class="credits__heading">Banners on laptops and tablets</h3>
-          <ul class="credits">
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/bg-fountain-night.webp"
-                  width="1920"
-                  height="906"
-                  loading="lazy"
-                  alt="Fan art of Furina running along a fountain at night in front of a glowing opera house"
-                />
-                <figcaption>
-                  <strong>Home banner.</strong> Furina running along a fountain
-                  at night, in front of a glowing opera house. Art by
-                  anna_drw01.
-                </figcaption>
-              </figure>
-            </li>
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/bg-aquarium.webp"
-                  width="1920"
-                  height="902"
-                  loading="lazy"
-                  alt="Fan art of Furina sitting in a chair reading, with a giant aquarium window behind her"
-                />
-                <figcaption>
-                  <strong>Resume banner.</strong> Furina reading in a chair
-                  beside a giant aquarium window. Art by anna_drw01.
-                </figcaption>
-              </figure>
-            </li>
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/bg-projects-tea.webp"
-                  width="1920"
-                  height="1152"
-                  loading="lazy"
-                  alt="Fan art of Furina smiling and holding a porcelain teacup in a dark blue room"
-                />
-                <figcaption>
-                  <strong>Projects banner.</strong> Furina smiling with a
-                  porcelain teacup in a dark blue room. Artist unknown.
-                </figcaption>
-              </figure>
-            </li>
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/bg-bubbles.webp"
-                  width="1920"
-                  height="1108"
-                  loading="lazy"
-                  alt="Fan art of Furina in a blue top hat surrounded by glowing bubbles in an opera hall"
-                />
-                <figcaption>
-                  <strong>About banner.</strong> Furina in a blue top hat among
-                  glowing bubbles in an opera hall. Artist unknown.
-                </figcaption>
-              </figure>
-            </li>
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/bg-library.webp"
-                  width="1920"
-                  height="1201"
-                  loading="lazy"
-                  alt="Fan art of Furina sitting on a sofa in a cluttered library with a gramophone, clock and globe"
-                />
-                <figcaption>
-                  <strong>Contact banner.</strong> Furina on a sofa in a
-                  cluttered library with a gramophone, a clock and a globe. Art
-                  by Melt.
-                </figcaption>
-              </figure>
-            </li>
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/profile-furina.webp"
-                  width="700"
-                  height="828"
-                  loading="lazy"
-                  alt="Fan art portrait of Furina smiling with one eye closed"
-                />
-                <figcaption>
-                  <strong>Avatar.</strong> Portrait of Furina smiling with one
-                  eye closed. Artist unknown.
-                </figcaption>
-              </figure>
-            </li>
-          </ul>
-
-          <h3 class="credits__heading">Backgrounds on phones</h3>
-          <ul class="credits credits--tall">
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/m-hero-jellyfish.webp"
-                  width="1167"
-                  height="2000"
-                  loading="lazy"
-                  alt="Fan art of Furina floating underwater with her eyes closed, among jellyfish and rays of light"
-                />
-                <figcaption>
-                  <strong>Home, on phones.</strong> Furina floating underwater
-                  among jellyfish and rays of light. Artist unknown.
-                </figcaption>
-              </figure>
-            </li>
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/m-resume-underwater.webp"
-                  width="900"
-                  height="1801"
-                  loading="lazy"
-                  alt="Fan art close-up of Furina underwater with tears in her eyes, surrounded by bubbles and ice shards"
-                />
-                <figcaption>
-                  <strong>Resume, on phones.</strong> Close-up of Furina
-                  underwater with tears in her eyes, among bubbles and ice
-                  shards. Art by pochimaru (marumaru wanwan).
-                </figcaption>
-              </figure>
-            </li>
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/m-projects-closeup.webp"
-                  width="757"
-                  height="1500"
-                  loading="lazy"
-                  alt="Fan art close-up of Furina in a blue top hat with a finger at her lips, on a deep blue background"
-                />
-                <figcaption>
-                  <strong>Projects, on phones.</strong> Close-up of Furina in a
-                  blue top hat with a finger at her lips, on a deep blue
-                  background. Artist unknown.
-                </figcaption>
-              </figure>
-            </li>
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/m-about-stage.webp"
-                  width="720"
-                  height="1280"
-                  loading="lazy"
-                  alt="Fan art of Furina standing on a flooded stage in a beam of light, holding a sword and touching her hat"
-                />
-                <figcaption>
-                  <strong>About, on phones.</strong> Furina standing on a
-                  flooded stage in a beam of light, holding a sword. Artist
-                  unknown.
-                </figcaption>
-              </figure>
-            </li>
-            <li class="credits__item">
-              <figure class="credits__figure">
-                <img
-                  src="assets/images/m-contact-pond.webp"
-                  width="736"
-                  height="1135"
-                  loading="lazy"
-                  alt="Fan art of Furina kneeling in a ring of water ripples in a dark room, with a single light glowing on her"
-                />
-                <figcaption>
-                  <strong>Contact, on phones.</strong> Furina kneeling in a ring
-                  of water ripples in a dark room. Artist unknown.
-                </figcaption>
-              </figure>
-            </li>
-          </ul>
-
-          <p class="section__note">
-            Artists who would like a credit added or an image removed can write
-            to
-            <a href="mailto:bellomichael964@gmail.com"
-              >bellomichael964@gmail.com</a
-            >.
-          </p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>&copy; 2026 Michael Lorenz Bello. Built with HTML and CSS only.</p>
-      <p>
-        Fan-made, non-commercial site. Genshin Impact and Furina are trademarks
-        and copyrights of HoYoverse. This site is not affiliated with or
-        endorsed by HoYoverse.
-      </p>
-    </footer>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>

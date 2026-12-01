@@ -1,0 +1,79 @@
+/* Tokyo Night (dark) and Tokyo Day (light) design tokens plus derived flat surface fills. */
+
+:root,
+[data-theme='dark'] {
+  --bg: #1a1b26;
+  --bg-hl: #292e42;
+  --fg: #c0caf5;
+  --fg-dim: #a9b1d6;
+  --muted: #737aa2;
+  --chrome: #16161e;
+  --a-blue: #7aa2f7;
+  --a-cyan: #7dcfff;
+  --a-purple: #bb9af7;
+  --a-red: #f7768e;
+  --a-orange: #ff9e64;
+  --a-yellow: #e0af68;
+  --a-green: #9ece6a;
+  --a-teal: #73daca;
+  --on-accent: #16161e;
+  --wp-sky: #1f2335;
+  --wp-sun: #c0caf5;
+  --wp-far: #2f3659;
+  --wp-mid: #24283b;
+  --wp-near: #16161e;
+  --wp-cell: #24283b;
+  --wp-load: #2f3f6b;
+  --wp-hit: #33482f;
+  --wp-miss: #553041;
+  --halo: color-mix(in srgb, var(--blue) 28%, transparent);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #e1e2e7;
+  --bg-hl: #c4c8da;
+  --fg: #343b58;
+  --fg-dim: #3760bf;
+  --muted: #6172b0;
+  --chrome: #d4d6e0;
+  --a-blue: #2b74d9;
+  --a-cyan: #007197;
+  --a-purple: #8c4ae0;
+  --a-red: #c4214f;
+  --a-orange: #b15c00;
+  --a-yellow: #8c6c3e;
+  --a-green: #587539;
+  --a-teal: #0f7b68;
+  --on-accent: #e1e2e7;
+  --wp-sky: #cdd3ec;
+  --wp-sun: #f4f4f8;
+  --wp-far: #aab4dc;
+  --wp-mid: #929ecb;
+  --wp-near: #7b87b8;
+  --wp-cell: #c4c8da;
+  --wp-load: #a8bbe8;
+  --wp-hit: #bcd0a6;
+  --wp-miss: #e6b3c0;
+  --halo: rgb(0 0 0 / 30%);
+  color-scheme: light;
+}
+
+/* Derived surface and status fills so every palette inherits consistent contrast. */
+:root {
+  --blue: var(--a-blue);
+  --cyan: var(--a-cyan);
+  --purple: var(--a-purple);
+  --green: var(--a-green);
+  --red: var(--a-red);
+  --yellow: var(--a-yellow);
+  --orange: var(--a-orange);
+  --panel: color-mix(in srgb, var(--fg) 5%, var(--bg));
+  --control: color-mix(in srgb, var(--fg) 9%, var(--bg));
+  --tint-hit: color-mix(in srgb, var(--green) 14%, var(--bg));
+  --tint-miss: color-mix(in srgb, var(--red) 13%, var(--bg));
+  --tint-loaded: color-mix(in srgb, var(--cyan) 14%, var(--bg));
+  --tint-next: color-mix(in srgb, var(--orange) 13%, var(--bg));
+  --tint-on: color-mix(in srgb, var(--blue) 10%, var(--bg));
+  --thumb: color-mix(in srgb, var(--fg) 24%, transparent);
+}
