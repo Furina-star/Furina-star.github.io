@@ -201,3 +201,37 @@ test('theme persistence helper resolves stored values, system preference, and to
   assert.equal(toggleTheme('dark'), 'light');
   assert.equal(toggleTheme('light'), 'dark');
 });
+
+test('no gradients or lighting glows in stylesheets', () => {
+  const html = readRepoFile('index.html');
+  const css = getLinkedStylesheets(html).map(readRepoFile).join('\n');
+  const forbidden = /linear-gradient|radial-gradient|conic-gradient|--hero-glow|box-shadow/i;
+  const match = css.match(forbidden);
+  assert.equal(match, null, `Found forbidden gradient, glow, or drop shadow: ${match?.[0]}`);
+});
+
+test('strictly sharp square corners across CSS and SVGs', () => {
+  const html = readRepoFile('index.html');
+  const css = getLinkedStylesheets(html).map(readRepoFile).join('\n');
+
+  const radii = [...css.matchAll(/border-radius\s*:\s*([^;]+);/gi)].map((m) => m[1].trim());
+  const nonZeroRadius = radii.find((val) => val !== '0' && val !== '0px');
+  assert.equal(nonZeroRadius, undefined, `Found non-zero border-radius: ${nonZeroRadius}`);
+
+  const svgRx = [...html.matchAll(/\brx=["']([^"']+)["']/gi)].map((m) => m[1].trim());
+  const nonZeroRx = svgRx.find((val) => val !== '0');
+  assert.equal(nonZeroRx, undefined, `Found rounded SVG rect rx="${nonZeroRx}"`);
+});
+
+test('icon-only and interactive icon buttons include accessible aria-label', () => {
+  const html = readRepoFile('index.html');
+  const iconTargets = [
+    ...html.matchAll(/<(?:button|a)\b[^>]*\b(?:icon-only|id=["'](?:themeToggle|menuToggle|lightboxClose)["']|data-action=["']copy-email["'])[^>]*>/gi),
+  ].map((m) => m[0]);
+
+  assert.ok(iconTargets.length >= 6, `Expected at least 6 icon controls, found ${iconTargets.length}`);
+  for (const tag of iconTargets) {
+    const label = tag.match(/\baria-label=["']([^"']+)["']/i);
+    assert.ok(label && label[1].trim().length > 0, `Icon control missing aria-label: ${tag}`);
+  }
+});

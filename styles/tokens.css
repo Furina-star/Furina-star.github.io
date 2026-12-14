@@ -1,4 +1,4 @@
-/* Tokyo Night dark and Tokyo Day light color tokens, typography scale, spacing, and elevation. */
+/* Flat Tokyo Night dark and Tokyo Day light design tokens without gradients, lighting, or border radii. */
 
 :root,
 [data-theme='dark'] {
@@ -20,10 +20,8 @@
   --tint-blue: rgb(122 162 247 / 12%);
   --tint-green: rgb(158 206 106 / 14%);
   --tint-cyan: rgb(125 207 255 / 12%);
-  --nav-bg: rgb(22 22 30 / 84%);
-  --shadow-sm: 0 2px 10px rgb(0 0 0 / 24%);
-  --shadow-md: 0 12px 32px rgb(0 0 0 / 38%);
-  --hero-glow: radial-gradient(700px 320px at 18% 0%, rgb(122 162 247 / 13%), transparent 70%);
+  --nav-bg: #16161e;
+  --thumb: rgb(192 202 245 / 24%);
   color-scheme: dark;
 }
 
@@ -46,19 +44,14 @@
   --tint-blue: rgb(37 88 201 / 10%);
   --tint-green: rgb(56 107 36 / 11%);
   --tint-cyan: rgb(11 107 142 / 10%);
-  --nav-bg: rgb(244 245 248 / 88%);
-  --shadow-sm: 0 2px 10px rgb(22 28 45 / 6%);
-  --shadow-md: 0 12px 30px rgb(22 28 45 / 12%);
-  --hero-glow: radial-gradient(700px 320px at 18% 0%, rgb(37 88 201 / 9%), transparent 70%);
+  --nav-bg: #f4f5f8;
+  --thumb: rgb(31 37 61 / 24%);
   color-scheme: light;
 }
 
 :root {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
   --max-width: 1120px;
-  --nav-height: 64px;
+  --nav-height: 60px;
 }

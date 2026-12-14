@@ -1,4 +1,4 @@
-// Portfolio DOM wiring: theme toggle, project filters, safe clipboard copy, mobile menu, scroll-spy, and lightbox.
+// Portfolio DOM wiring: theme toggle, project filters, safe icon copy feedback, mobile menu, scroll-spy, and lightbox.
 
 import {
   THEME_STORAGE_KEY,
@@ -30,15 +30,15 @@ function writeStorage(key, value) {
   }
 }
 
-// Apply active theme to the document root, toggle button label, and browser theme-color meta tag.
+// Apply active theme to document root and update icon toggle accessibility metadata.
 function applyTheme(theme) {
   root.dataset.theme = theme;
 
   const btn = document.getElementById('themeToggle');
   if (btn) {
     const isDark = theme === 'dark';
-    btn.textContent = isDark ? 'Light mode' : 'Dark mode';
     btn.setAttribute('aria-pressed', String(!isDark));
+    btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
   }
 
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -67,7 +67,7 @@ function applyProjectFilter(requestedFilter) {
   });
 }
 
-// Copy public email address with Clipboard API and execCommand fallback, using per-button timer guards.
+// Copy public email address with Clipboard API fallback and icon-safe per-button timers.
 async function handleCopyEmail(button) {
   try {
     await navigator.clipboard.writeText(EMAIL);
@@ -90,10 +90,15 @@ async function handleCopyEmail(button) {
   }
 
   const statusEl = document.getElementById('copyStatus');
+  const initialLabel = button.dataset.origLabel || button.getAttribute('aria-label') || 'Copy email address';
+  button.dataset.origLabel = initialLabel;
+
   state.trigger(
-    button.textContent.trim(),
+    initialLabel,
     (label) => {
-      button.textContent = label;
+      const isCopied = label === 'Copied!';
+      button.dataset.copied = String(isCopied);
+      button.setAttribute('aria-label', isCopied ? 'Email copied to clipboard' : initialLabel);
     },
     (visible) => {
       if (statusEl) statusEl.hidden = !visible;
