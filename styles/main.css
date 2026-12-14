@@ -493,10 +493,16 @@ h1.hero-name {
   object-position: top center;
 }
 
-.project-media img.preview-contain {
+.project-media img.preview-contain-dark {
   object-fit: contain;
   object-position: center;
-  background: #ffffff;
+  background: #1f1c29;
+}
+
+.project-media img.preview-contain-terminal {
+  object-fit: contain;
+  object-position: center;
+  background: #0c0c0c;
 }
 
 .preview-trigger {

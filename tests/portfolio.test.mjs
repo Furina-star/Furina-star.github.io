@@ -94,7 +94,8 @@ test('visual preview assets exist and every <img> has alt, dimensions, and exist
     'assets/previews/hyprpage-simulate.png',
     'assets/previews/doodle-recognizer.png',
     'assets/previews/house-price-regression.png',
-    'assets/previews/lol-analyst-bot.png',
+    'assets/previews/lol-analyst-bot.jpg',
+    'assets/previews/mc-seed-finder.jpg',
   ];
 
   for (const asset of expectedAssets) {
@@ -104,7 +105,7 @@ test('visual preview assets exist and every <img> has alt, dimensions, and exist
 
   const html = readRepoFile('index.html');
   const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  assert.ok(imgs.length >= 4, `Expected at least 4 <img> elements for project previews, found ${imgs.length}`);
+  assert.ok(imgs.length >= 5, `Expected at least 5 <img> elements for project previews, found ${imgs.length}`);
 
   for (const imgTag of imgs) {
     const srcMatch = imgTag.match(/\bsrc=["']([^"']+)["']/i);
@@ -331,6 +332,20 @@ test('nav text-only hover, clickable project titles, hyprpage badge link, leetco
   assert.ok(transpilerCard, 'Expected python-rust-transpiler card');
   assert.ok(transpilerCard.includes('WHAT THIS IS'), 'python-rust-transpiler preview should explain WHAT THIS IS');
   assert.equal(transpilerCard.includes('1. Lexer'), false, 'Old pipeline SVG should be replaced');
+  assert.equal(
+    transpilerCard.includes('Built now: Indentation-aware Lexer, Spans &amp; Diagnostics (Rust 2024)'),
+    false,
+    'Overflowing transpiler text must be shortened',
+  );
+  const transpilerTextLines = [...transpilerCard.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gi)].map((m) =>
+    m[1].replace(/&amp;/g, '&').replace(/&gt;/g, '>').replace(/&lt;/g, '<').trim(),
+  );
+  for (const line of transpilerTextLines) {
+    assert.ok(line.length <= 58, `Transpiler SVG text line too long (${line.length} chars): ${line}`);
+  }
+
+  assert.match(html, /src=["']assets\/previews\/lol-analyst-bot\.jpg["'][^>]*width=["']657["'][^>]*height=["']619["']/i);
+  assert.match(html, /src=["']assets\/previews\/mc-seed-finder\.jpg["'][^>]*width=["']1115["'][^>]*height=["']628["']/i);
 
   const projectsSection = html.match(/<section\b[^>]*id=["']projects["'][^>]*>[\s\S]*?<\/section>/i)?.[0] || '';
   assert.equal(projectsSection.includes('leetcode-solutions'), false, 'LeetCode must not be inside Projects section');
