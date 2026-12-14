@@ -60,6 +60,11 @@ test('1-to-1 featured public GitHub projects, live demo, email, and public resum
     'https://github.com/Furina-star/python-rust-transpiler',
     'https://github.com/Furina-star/doodle-recognizer',
     'https://github.com/Furina-star/house-price-regression',
+    'https://github.com/Furina-star/mc-seed-finder',
+    'https://github.com/Furina-star/league-of-legends-analyst-discord-bot',
+    'https://github.com/Furina-star/furina-fanart-image-classifier',
+    'https://leetcode.com/u/furina-star/',
+    'https://github.com/Furina-star/leetcode-solutions',
     'bellomichael964@gmail.com',
     'assets/Michael-Bello_Resume_Public.pdf',
   ];
@@ -89,6 +94,7 @@ test('visual preview assets exist and every <img> has alt, dimensions, and exist
     'assets/previews/hyprpage-simulate.png',
     'assets/previews/doodle-recognizer.png',
     'assets/previews/house-price-regression.png',
+    'assets/previews/lol-analyst-bot.png',
   ];
 
   for (const asset of expectedAssets) {
@@ -98,7 +104,7 @@ test('visual preview assets exist and every <img> has alt, dimensions, and exist
 
   const html = readRepoFile('index.html');
   const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  assert.ok(imgs.length >= 3, `Expected at least 3 <img> elements for project previews, found ${imgs.length}`);
+  assert.ok(imgs.length >= 4, `Expected at least 4 <img> elements for project previews, found ${imgs.length}`);
 
   for (const imgTag of imgs) {
     const srcMatch = imgTag.match(/\bsrc=["']([^"']+)["']/i);
@@ -232,7 +238,7 @@ test('icon-only and interactive icon buttons include accessible aria-label', () 
     ...html.matchAll(/<(?:button|a)\b[^>]*\b(?:icon-only|id=["'](?:themeToggle|menuToggle|lightboxClose)["']|data-action=["']copy-email["'])[^>]*>/gi),
   ].map((m) => m[0]);
 
-  assert.ok(iconTargets.length >= 6, `Expected at least 6 icon controls, found ${iconTargets.length}`);
+  assert.ok(iconTargets.length >= 5, `Expected at least 5 icon controls, found ${iconTargets.length}`);
   for (const tag of iconTargets) {
     const label = tag.match(/\baria-label=["']([^"']+)["']/i);
     assert.ok(label && label[1].trim().length > 0, `Icon control missing aria-label: ${tag}`);
@@ -288,4 +294,54 @@ test('header omits resume button, theme toggle is borderless, and hero shows pro
   assert.ok(heroMatch[0].includes('Systems &amp; Compilers'), 'Proof strip must include Systems & Compilers');
   assert.ok(heroMatch[0].includes('Linux &amp; Terminal Tooling'), 'Proof strip must include Linux & Terminal Tooling');
   assert.ok(heroMatch[0].includes('Applied Machine Learning'), 'Proof strip must include Applied Machine Learning');
+});
+
+test('nav text-only hover, clickable project titles, hyprpage badge link, leetcode section, and disclaimer', () => {
+  const html = readRepoFile('index.html');
+  const css = readRepoFile('styles/main.css');
+
+  const headerMatch = html.match(/<header\b[^>]*class=["'][^"']*site-header[^"']*["'][^>]*>[\s\S]*?<\/header>/i);
+  assert.ok(headerMatch, 'Expected <header class="site-header"> in index.html');
+  assert.equal(headerMatch[0].includes('michael-bello'), false, 'Header must not include michael-bello');
+  assert.ok(headerMatch[0].includes('@Furina-star'), 'Header must include @Furina-star');
+  assert.ok(headerMatch[0].includes('href="#leetcode"'), 'Header must include LeetCode nav link');
+
+  assert.match(css, /\.nav-link:hover\s*\{[^}]*background:\s*transparent;/is, '.nav-link:hover must use transparent background');
+  assert.match(css, /\.nav-link\.is-active\s*\{[^}]*background:\s*transparent;/is, '.nav-link.is-active must use transparent background');
+
+  assert.equal(html.includes('class="project-actions"'), false, 'Project cards must not render bottom action buttons');
+
+  const projectCards = [...html.matchAll(/<article\b[^>]*class=["'][^"']*\bproject-card\b[^"']*["'][^>]*>[\s\S]*?<\/article>/gi)].map((m) => m[0]);
+  assert.equal(projectCards.length, 9, `Expected 9 project cards, found ${projectCards.length}`);
+  for (const card of projectCards) {
+    assert.match(
+      card,
+      /<h3\b[^>]*class=["'][^"']*\bproject-title\b[^"']*["'][^>]*>\s*<a\b[^>]*class=["'][^"']*\bproject-title-link\b[^"']*["'][^>]*target=["']_blank["']/is,
+      'Each project card title must be a clickable external link',
+    );
+  }
+
+  assert.match(
+    html,
+    /<a\b[^>]*class=["'][^"']*\bbadge\b[^"']*\bbadge-live\b[^"']*\bbadge-link\b[^"']*["'][^>]*href=["']https:\/\/furina-star\.github\.io\/hyprpage\/["'][^>]*target=["']_blank["']/is,
+    'hyprpage must have clickable Live Demo badge link next to title',
+  );
+
+  const transpilerCard = projectCards.find((card) => card.includes('python-rust-transpiler'));
+  assert.ok(transpilerCard, 'Expected python-rust-transpiler card');
+  assert.ok(transpilerCard.includes('WHAT THIS IS'), 'python-rust-transpiler preview should explain WHAT THIS IS');
+  assert.equal(transpilerCard.includes('1. Lexer'), false, 'Old pipeline SVG should be replaced');
+
+  const projectsSection = html.match(/<section\b[^>]*id=["']projects["'][^>]*>[\s\S]*?<\/section>/i)?.[0] || '';
+  assert.equal(projectsSection.includes('leetcode-solutions'), false, 'LeetCode must not be inside Projects section');
+
+  const leetcodeSection = html.match(/<section\b[^>]*id=["']leetcode["'][^>]*>[\s\S]*?<\/section>/i)?.[0];
+  assert.ok(leetcodeSection, 'Expected separate <section id="leetcode">');
+  assert.ok(leetcodeSection.includes('https://leetcode.com/u/furina-star/'), 'LeetCode section must link to LeetCode profile');
+  assert.ok(leetcodeSection.includes('https://github.com/Furina-star/leetcode-solutions'), 'LeetCode section must link to leetcode-solutions repo');
+
+  const footer = html.match(/<footer\b[^>]*class=["'][^"']*site-footer[^"']*["'][^>]*>[\s\S]*?<\/footer>/i)?.[0] || '';
+  assert.ok(footer.includes('Furina'), 'Footer disclaimer must mention Furina');
+  assert.ok(footer.includes('Genshin Impact'), 'Footer disclaimer must mention Genshin Impact');
+  assert.ok(footer.includes('HoYoverse'), 'Footer disclaimer must mention HoYoverse');
 });

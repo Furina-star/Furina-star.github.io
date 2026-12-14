@@ -138,9 +138,9 @@ a:hover {
 }
 
 .brand-handle {
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: inherit;
 }
 
 .nav-links {
@@ -155,17 +155,17 @@ a:hover {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 600;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: color 120ms ease;
 }
 
 .nav-link:hover {
   text-decoration: none;
-  background: var(--surface-raised);
-  color: var(--fg);
+  background: transparent;
+  color: var(--blue);
 }
 
 .nav-link.is-active {
-  background: var(--tint-blue);
+  background: transparent;
   color: var(--blue);
 }
 
@@ -493,6 +493,12 @@ h1.hero-name {
   object-position: top center;
 }
 
+.project-media img.preview-contain {
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
+}
+
 .preview-trigger {
   display: block;
   width: 100%;
@@ -552,6 +558,18 @@ h1.hero-name {
   font-size: 1.08rem;
   font-weight: 700;
   color: var(--cyan);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.project-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-title-link:hover {
+  color: var(--blue);
+  text-decoration: underline;
 }
 
 .badge {
@@ -567,6 +585,15 @@ h1.hero-name {
 .badge-live {
   background: var(--tint-green);
   color: var(--green);
+}
+
+.badge-link {
+  transition: background-color 120ms ease, color 120ms ease, filter 120ms ease;
+}
+
+.badge-link:hover {
+  text-decoration: none;
+  filter: brightness(1.12);
 }
 
 .badge-type {
@@ -606,13 +633,49 @@ h1.hero-name {
   font-size: 0.74rem;
 }
 
-.project-actions {
+.project-body .tag-list {
   margin-top: auto;
   padding-top: 4px;
+}
+
+/* LeetCode Practice */
+.lc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lc-stat {
+  padding: 12px 13px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+.lc-stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1.2;
+}
+
+.lc-stat-label {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--fg-dim);
+  line-height: 1.35;
+}
+
+.lc-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+}
+
+.lc-copy {
+  color: var(--fg-dim);
+  font-size: 0.93rem;
 }
 
 /* About & Credentials */
@@ -735,6 +798,15 @@ h1.hero-name {
   color: var(--muted);
 }
 
+.footer-disclaimer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 /* Flat square lightbox modal */
 .lightbox {
   width: min(1040px, calc(100vw - 28px));
@@ -794,9 +866,12 @@ h1.hero-name {
     white-space: nowrap;
   }
 
-  .brand-handle,
   .nav-links {
     display: none;
+  }
+
+  .lc-stats {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .btn.menu-btn {

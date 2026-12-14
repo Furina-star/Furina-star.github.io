@@ -31,8 +31,8 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles/tokens.css?v=3" />
-    <link rel="stylesheet" href="styles/main.css?v=3" />
+    <link rel="stylesheet" href="styles/tokens.css?v=4" />
+    <link rel="stylesheet" href="styles/main.css?v=4" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -86,12 +86,12 @@
       <div class="container nav-inner">
         <a class="brand" href="#top">
           <span class="brand-prompt" aria-hidden="true">❯</span>
-          <span>michael-bello</span>
           <span class="brand-handle">@Furina-star</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
           <a class="nav-link is-active" href="#projects">Projects</a>
+          <a class="nav-link" href="#leetcode">LeetCode</a>
           <a class="nav-link" href="#about">About</a>
           <a class="nav-link" href="#contact">Contact</a>
         </nav>
@@ -124,6 +124,7 @@
 
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
       <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#leetcode">LeetCode</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
@@ -185,13 +186,13 @@
           <div class="section-head">
             <div>
               <div class="section-kicker">❯ Selected Work</div>
-              <h2 class="section-title">Featured Projects (<span id="projShownCount">6</span>)</h2>
+              <h2 class="section-title">Featured Projects (<span id="projShownCount">9</span>)</h2>
             </div>
 
             <div class="filter-group" role="group" aria-label="Filter projects by domain">
-              <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All (6)</button>
-              <button class="filter-btn" type="button" data-filter="rust" aria-pressed="false">Rust (4)</button>
-              <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">ML (2)</button>
+              <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All (9)</button>
+              <button class="filter-btn" type="button" data-filter="rust" aria-pressed="false">Rust (5)</button>
+              <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">ML (4)</button>
             </div>
           </div>
 
@@ -225,7 +226,15 @@
               </div>
               <div class="project-body">
                 <div class="project-head">
-                  <h3 class="project-title">fast-rs</h3>
+                  <h3 class="project-title">
+                    <a
+                      class="project-title-link"
+                      href="https://github.com/Furina-star/fast-rs"
+                      target="_blank"
+                      rel="noopener"
+                      title="View fast-rs on GitHub"
+                    >fast-rs</a>
+                  </h3>
                   <span class="badge badge-type">Systems · Web</span>
                 </div>
                 <p class="project-desc">
@@ -239,18 +248,6 @@
                   <li class="tag">Proc Macros</li>
                   <li class="tag">OpenAPI</li>
                 </ul>
-                <div class="project-actions">
-                  <a
-                    class="btn compact icon-only"
-                    href="https://github.com/Furina-star/fast-rs"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="View fast-rs on GitHub"
-                    title="View fast-rs on GitHub"
-                  >
-                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-github" /></svg>
-                  </a>
-                </div>
               </div>
             </article>
 
@@ -323,7 +320,15 @@
               </div>
               <div class="project-body">
                 <div class="project-head">
-                  <h3 class="project-title">ghview</h3>
+                  <h3 class="project-title">
+                    <a
+                      class="project-title-link"
+                      href="https://github.com/Furina-star/ghview"
+                      target="_blank"
+                      rel="noopener"
+                      title="View ghview on GitHub"
+                    >ghview</a>
+                  </h3>
                   <span class="badge badge-type">Terminal UI</span>
                 </div>
                 <p class="project-desc">
@@ -337,54 +342,48 @@
                   <li class="tag">Linux</li>
                   <li class="tag">CLI</li>
                 </ul>
-                <div class="project-actions">
-                  <a
-                    class="btn compact icon-only"
-                    href="https://github.com/Furina-star/ghview"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="View ghview on GitHub"
-                    title="View ghview on GitHub"
-                  >
-                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-github" /></svg>
-                  </a>
-                </div>
               </div>
             </article>
 
             <!-- 3. python-rust-transpiler -->
             <article class="project-card" data-cat="rust">
               <div class="project-media">
-                <svg class="diagram-preview" viewBox="0 0 480 300" role="img" aria-label="python-rust-transpiler compiler pipeline from Source and Lexer to Rust Codegen">
+                <svg class="diagram-preview" viewBox="0 0 480 300" role="img" aria-label="What python-rust-transpiler is: translating a statically typed Python-like subset into Rust source">
                   <rect width="480" height="300" fill="var(--surface-raised)" />
-                  <text x="28" y="42" fill="var(--muted)" font-family="var(--font-mono)" font-size="12" font-weight="600">COMPILER PIPELINE · RUST 2024 EDITION</text>
+                  <text x="24" y="34" fill="var(--muted)" font-family="var(--font-mono)" font-size="11.5" font-weight="600">WHAT THIS IS · PYTHON-LIKE SUBSET → RUST</text>
 
-                  <rect x="28" y="72" width="128" height="58" fill="var(--tint-green)" stroke="var(--green)" />
-                  <text x="92" y="97" text-anchor="middle" fill="var(--green)" font-family="var(--font-mono)" font-size="13" font-weight="700">1. Lexer</text>
-                  <text x="92" y="116" text-anchor="middle" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="10.5">Indent / Dedent</text>
+                  <rect x="24" y="52" width="186" height="132" fill="var(--surface)" stroke="var(--border-strong)" />
+                  <rect x="24" y="52" width="186" height="24" fill="var(--bg)" />
+                  <text x="34" y="68" fill="var(--cyan)" font-family="var(--font-mono)" font-size="11" font-weight="700">input.py</text>
+                  <text x="34" y="98" fill="var(--fg)" font-family="var(--font-mono)" font-size="11">def add(x: int) -&gt; int:</text>
+                  <text x="34" y="120" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11">    return x + 12</text>
+                  <text x="34" y="150" fill="var(--muted)" font-family="var(--font-mono)" font-size="11">flag: bool = True</text>
 
-                  <path d="M162 101 H184" stroke="var(--green)" stroke-width="2" />
+                  <text x="240" y="124" text-anchor="middle" fill="var(--blue)" font-family="var(--font-mono)" font-size="20" font-weight="700">→</text>
 
-                  <rect x="190" y="72" width="128" height="58" fill="var(--tint-green)" stroke="var(--green)" />
-                  <text x="254" y="97" text-anchor="middle" fill="var(--green)" font-family="var(--font-mono)" font-size="13" font-weight="700">2. Spans</text>
-                  <text x="254" y="116" text-anchor="middle" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="10.5">Diagnostics</text>
+                  <rect x="270" y="52" width="186" height="132" fill="var(--surface)" stroke="var(--border-strong)" />
+                  <rect x="270" y="52" width="186" height="24" fill="var(--bg)" />
+                  <text x="280" y="68" fill="var(--green)" font-family="var(--font-mono)" font-size="11" font-weight="700">Target Rust</text>
+                  <text x="280" y="98" fill="var(--fg)" font-family="var(--font-mono)" font-size="11">fn add(x: i64) -&gt; i64 {</text>
+                  <text x="280" y="120" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11">    return x + 12;</text>
+                  <text x="280" y="142" fill="var(--fg)" font-family="var(--font-mono)" font-size="11">}</text>
 
-                  <path d="M324 101 H346" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3" />
-
-                  <rect x="352" y="72" width="100" height="58" fill="var(--surface)" stroke="var(--border-strong)" stroke-dasharray="4 3" />
-                  <text x="402" y="97" text-anchor="middle" fill="var(--cyan)" font-family="var(--font-mono)" font-size="12.5" font-weight="700">3. Parser</text>
-                  <text x="402" y="116" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">Next phase</text>
-
-                  <rect x="28" y="160" width="424" height="106" fill="var(--surface)" stroke="var(--border)" />
-                  <text x="44" y="188" fill="var(--blue)" font-family="var(--font-mono)" font-size="12" font-weight="700">Phase 0, 1, 1.5 Complete:</text>
-                  <text x="44" y="212" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11.5">• Indentation stack (Newline / Indent / Dedent / Eof)</text>
-                  <text x="44" y="233" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11.5">• Positioned tokens &amp; structured compiler diagnostics</text>
-                  <text x="44" y="254" fill="var(--cyan)" font-family="var(--font-mono)" font-size="11.5">• Next: Syntax Analysis → AST → Type Check → Rust</text>
+                  <rect x="24" y="202" width="432" height="72" fill="var(--surface)" stroke="var(--border)" />
+                  <text x="38" y="229" fill="var(--green)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">Built now: Indentation-aware Lexer, Spans &amp; Diagnostics (Rust 2024)</text>
+                  <text x="38" y="253" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11">Next phases: Parser → AST → Type Check → Rust Codegen</text>
                 </svg>
               </div>
               <div class="project-body">
                 <div class="project-head">
-                  <h3 class="project-title">python-rust-transpiler</h3>
+                  <h3 class="project-title">
+                    <a
+                      class="project-title-link"
+                      href="https://github.com/Furina-star/python-rust-transpiler"
+                      target="_blank"
+                      rel="noopener"
+                      title="View python-rust-transpiler on GitHub"
+                    >python-rust-transpiler</a>
+                  </h3>
                   <span class="badge badge-type">Compilers</span>
                 </div>
                 <p class="project-desc">
@@ -398,18 +397,52 @@
                   <li class="tag">Diagnostics</li>
                   <li class="tag">Compilers</li>
                 </ul>
-                <div class="project-actions">
-                  <a
-                    class="btn compact icon-only"
-                    href="https://github.com/Furina-star/python-rust-transpiler"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="View python-rust-transpiler on GitHub"
-                    title="View python-rust-transpiler on GitHub"
-                  >
-                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-github" /></svg>
-                  </a>
+              </div>
+            </article>
+
+            <!-- 4. mc-seed-finder -->
+            <article class="project-card" data-cat="rust">
+              <div class="project-media">
+                <svg class="diagram-preview" viewBox="0 0 480 300" role="img" aria-label="mc-seed-finder terminal output showing Rayon geometry scan and cubiomes biome check">
+                  <rect width="480" height="300" fill="var(--surface-raised)" />
+                  <rect x="24" y="24" width="432" height="252" fill="var(--surface)" stroke="var(--border-strong)" />
+                  <rect x="24" y="24" width="432" height="32" fill="var(--bg)" />
+                  <text x="38" y="44" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11.5">$ mc-seed-finder search 50M --mode quad</text>
+                  <text x="442" y="44" text-anchor="end" fill="var(--cyan)" font-family="var(--font-mono)" font-size="11">Rust + cubiomes</text>
+
+                  <text x="38" y="84" fill="var(--fg)" font-family="var(--font-mono)" font-size="11.5">Threads: 16 (Rayon)</text>
+                  <text x="38" y="108" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11.5">Pass 1 · Java RNG region-grid geometry scan</text>
+                  <text x="38" y="132" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11.5">Pass 2 · Vendored cubiomes C FFI swamp check</text>
+
+                  <rect x="38" y="160" width="404" height="86" fill="var(--tint-green)" stroke="var(--green)" />
+                  <text x="54" y="190" fill="var(--green)" font-family="var(--font-mono)" font-size="12" font-weight="700">CONFIRMED DOUBLE &amp; QUAD SWAMP-HUT CLUSTERS</text>
+                  <text x="54" y="216" fill="var(--fg)" font-family="var(--font-mono)" font-size="11">Verified real biome data + AFK spot &amp; hut (X, Z) coords</text>
+                </svg>
+              </div>
+              <div class="project-body">
+                <div class="project-head">
+                  <h3 class="project-title">
+                    <a
+                      class="project-title-link"
+                      href="https://github.com/Furina-star/mc-seed-finder"
+                      target="_blank"
+                      rel="noopener"
+                      title="View mc-seed-finder on GitHub"
+                    >mc-seed-finder</a>
+                  </h3>
+                  <span class="badge badge-type">Systems · CLI</span>
                 </div>
+                <p class="project-desc">
+                  Multithreaded Rust CLI for finding Minecraft double and quad swamp-hut AFK seeds, combining Rayon
+                  Java-RNG geometry scanning with vendored cubiomes C FFI real biome verification.
+                </p>
+                <div class="project-metric">Rust + Rayon · Vendored cubiomes C FFI biome verification</div>
+                <ul class="tag-list">
+                  <li class="tag">Rust</li>
+                  <li class="tag">Rayon</li>
+                  <li class="tag">C FFI</li>
+                  <li class="tag">CLI</li>
+                </ul>
               </div>
             </article>
 
@@ -437,7 +470,15 @@
               </div>
               <div class="project-body">
                 <div class="project-head">
-                  <h3 class="project-title">doodle-recognizer</h3>
+                  <h3 class="project-title">
+                    <a
+                      class="project-title-link"
+                      href="https://github.com/Furina-star/doodle-recognizer"
+                      target="_blank"
+                      rel="noopener"
+                      title="View doodle-recognizer on GitHub"
+                    >doodle-recognizer</a>
+                  </h3>
                   <span class="badge badge-type">Neural Network</span>
                 </div>
                 <p class="project-desc">
@@ -451,18 +492,6 @@
                   <li class="tag">Gradio</li>
                   <li class="tag">ANN</li>
                 </ul>
-                <div class="project-actions">
-                  <a
-                    class="btn compact icon-only"
-                    href="https://github.com/Furina-star/doodle-recognizer"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="View doodle-recognizer on GitHub"
-                    title="View doodle-recognizer on GitHub"
-                  >
-                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-github" /></svg>
-                  </a>
-                </div>
               </div>
             </article>
 
@@ -490,7 +519,15 @@
               </div>
               <div class="project-body">
                 <div class="project-head">
-                  <h3 class="project-title">house-price-regression</h3>
+                  <h3 class="project-title">
+                    <a
+                      class="project-title-link"
+                      href="https://github.com/Furina-star/house-price-regression"
+                      target="_blank"
+                      rel="noopener"
+                      title="View house-price-regression on GitHub"
+                    >house-price-regression</a>
+                  </h3>
                   <span class="badge badge-type">ML Pipeline</span>
                 </div>
                 <p class="project-desc">
@@ -504,22 +541,117 @@
                   <li class="tag">pandas</li>
                   <li class="tag">Jupyter</li>
                 </ul>
-                <div class="project-actions">
-                  <a
-                    class="btn compact icon-only"
-                    href="https://github.com/Furina-star/house-price-regression"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="View house-price-regression on GitHub"
-                    title="View house-price-regression on GitHub"
-                  >
-                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-github" /></svg>
-                  </a>
-                </div>
               </div>
             </article>
 
-            <!-- 6. hyprpage -->
+            <!-- 6. league-of-legends-analyst-discord-bot -->
+            <article class="project-card" data-cat="ai">
+              <div class="project-media">
+                <button
+                  class="preview-trigger"
+                  type="button"
+                  data-title="league-of-legends-analyst-discord-bot — AI Draft Predictor Confusion Matrix"
+                  aria-label="Enlarge league-of-legends-analyst-discord-bot confusion matrix"
+                >
+                  <img
+                    class="preview-contain"
+                    src="assets/previews/lol-analyst-bot.png"
+                    alt="Confusion matrix for the League of Legends AI draft win-probability predictor"
+                    width="1988"
+                    height="1638"
+                    loading="lazy"
+                  />
+                  <span class="preview-zoom-hint">
+                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-expand" /></svg>
+                    <span>Zoom</span>
+                  </span>
+                </button>
+              </div>
+              <div class="project-body">
+                <div class="project-head">
+                  <h3 class="project-title">
+                    <a
+                      class="project-title-link"
+                      href="https://github.com/Furina-star/league-of-legends-analyst-discord-bot"
+                      target="_blank"
+                      rel="noopener"
+                      title="View league-of-legends-analyst-discord-bot on GitHub"
+                    >league-of-legends-analyst-discord-bot</a>
+                  </h3>
+                  <span class="badge badge-type">Discord · AI</span>
+                </div>
+                <p class="project-desc">
+                  Async Python Discord analyst bot integrating the Riot Games API with a PyTorch/Safetensors neural
+                  network for live 5v5 draft win-probability predictions, enemy scouting dossiers, and post-game reviews.
+                </p>
+                <div class="project-metric">PyTorch + Safetensors · /predict, /scout, /postgame · 12-lang i18n</div>
+                <ul class="tag-list">
+                  <li class="tag">Python</li>
+                  <li class="tag">PyTorch</li>
+                  <li class="tag">discord.py</li>
+                  <li class="tag">aiosqlite</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 7. furina-fanart-image-classifier -->
+            <article class="project-card" data-cat="ai">
+              <div class="project-media">
+                <svg class="diagram-preview" viewBox="0 0 480 300" role="img" aria-label="furina-fanart-image-classifier Streamlit and 3-class MobileNet architecture">
+                  <rect width="480" height="300" fill="var(--surface-raised)" />
+                  <text x="24" y="34" fill="var(--muted)" font-family="var(--font-mono)" font-size="11.5" font-weight="600">STREAMLIT WEB APP · 3-CLASS MOBILENET (KERAS)</text>
+
+                  <rect x="24" y="54" width="164" height="156" fill="var(--surface)" stroke="var(--border-strong)" />
+                  <rect x="24" y="54" width="164" height="24" fill="var(--bg)" />
+                  <text x="34" y="70" fill="var(--cyan)" font-family="var(--font-mono)" font-size="11" font-weight="700">224×224 Input</text>
+                  <text x="34" y="106" fill="var(--fg)" font-family="var(--font-mono)" font-size="11">Drag &amp; Drop Fanart</text>
+                  <text x="34" y="132" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11">Pillow + NumPy</text>
+                  <text x="34" y="158" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11">Real-time confidence</text>
+
+                  <rect x="206" y="54" width="250" height="44" fill="var(--tint-green)" stroke="var(--green)" />
+                  <text x="220" y="80" fill="var(--green)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">0 · Furina</text>
+                  <text x="444" y="80" text-anchor="end" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="10.5">Target character</text>
+
+                  <rect x="206" y="110" width="250" height="44" fill="var(--tint-blue)" stroke="var(--blue)" />
+                  <text x="220" y="136" fill="var(--blue)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">1 · Not Furina</text>
+                  <text x="444" y="136" text-anchor="end" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="10.5">Hydro hard negatives</text>
+
+                  <rect x="206" y="166" width="250" height="44" fill="var(--surface)" stroke="var(--border-strong)" />
+                  <text x="220" y="192" fill="var(--fg)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">2 · Junk Drawer</text>
+                  <text x="444" y="192" text-anchor="end" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">OOD rejection</text>
+
+                  <rect x="24" y="228" width="432" height="44" fill="var(--surface)" stroke="var(--border)" />
+                  <text x="38" y="254" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11">3-class taxonomy prevents forced-choice false positives</text>
+                </svg>
+              </div>
+              <div class="project-body">
+                <div class="project-head">
+                  <h3 class="project-title">
+                    <a
+                      class="project-title-link"
+                      href="https://github.com/Furina-star/furina-fanart-image-classifier"
+                      target="_blank"
+                      rel="noopener"
+                      title="View furina-fanart-image-classifier on GitHub"
+                    >furina-fanart-image-classifier</a>
+                  </h3>
+                  <span class="badge badge-type">Computer Vision</span>
+                </div>
+                <p class="project-desc">
+                  Streamlit web app powered by a custom MobileNet (TensorFlow/Keras) classifier trained with hard
+                  negatives and an out-of-distribution junk class to distinguish Furina fanart from similar Hydro characters.
+                </p>
+                <div class="project-metric">3-class MobileNet (Keras) · Hard negatives + OOD rejection</div>
+                <ul class="tag-list">
+                  <li class="tag">Python</li>
+                  <li class="tag">TensorFlow</li>
+                  <li class="tag">Keras</li>
+                  <li class="tag">Streamlit</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 8. hyprpage -->
             <article class="project-card" data-cat="rust">
               <div class="project-media">
                 <button
@@ -543,8 +675,22 @@
               </div>
               <div class="project-body">
                 <div class="project-head">
-                  <h3 class="project-title">hyprpage</h3>
-                  <span class="badge badge-live">Live Demo</span>
+                  <h3 class="project-title">
+                    <a
+                      class="project-title-link"
+                      href="https://github.com/Furina-star/hyprpage"
+                      target="_blank"
+                      rel="noopener"
+                      title="View hyprpage on GitHub"
+                    >hyprpage</a>
+                  </h3>
+                  <a
+                    class="badge badge-live badge-link"
+                    href="https://furina-star.github.io/hyprpage/"
+                    target="_blank"
+                    rel="noopener"
+                    title="Open hyprpage live demo"
+                  >Live Demo ↗</a>
                 </div>
                 <p class="project-desc">
                   Operating Systems page-replacement simulator (FIFO, LRU, LFU, MFU, OPT) modeled as a Hyprland VRAM
@@ -555,30 +701,69 @@
                   <li class="tag">Rust</li>
                   <li class="tag">OS Algorithms</li>
                 </ul>
-                <div class="project-actions">
-                  <a
-                    class="btn primary compact"
-                    href="https://furina-star.github.io/hyprpage/"
-                    target="_blank"
-                    rel="noopener"
-                    title="Open hyprpage live demo"
-                  >
-                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-external" /></svg>
-                    <span>Demo</span>
-                  </a>
-                  <a
-                    class="btn compact icon-only"
-                    href="https://github.com/Furina-star/hyprpage"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="View hyprpage on GitHub"
-                    title="View hyprpage on GitHub"
-                  >
-                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-github" /></svg>
-                  </a>
-                </div>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="leetcode" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">❯ Problem Solving</div>
+              <h2 class="section-title">LeetCode Practice</h2>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="panel">
+              <h3 class="panel-heading">Progress &amp; Links</h3>
+
+              <div class="lc-stats">
+                <div class="lc-stat">
+                  <div class="lc-stat-value">45</div>
+                  <div class="lc-stat-label">Solved on LeetCode (38 Easy · 7 Medium)</div>
+                </div>
+                <div class="lc-stat">
+                  <div class="lc-stat-value">30</div>
+                  <div class="lc-stat-label">Algorithm Solutions (Python 3)</div>
+                </div>
+                <div class="lc-stat">
+                  <div class="lc-stat-value">15 / 15</div>
+                  <div class="lc-stat-label">Introduction to Pandas Study Plan</div>
+                </div>
+              </div>
+
+              <div class="lc-actions">
+                <a class="btn primary" href="https://leetcode.com/u/furina-star/" target="_blank" rel="noopener">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-external" /></svg>
+                  <span>LeetCode Profile</span>
+                </a>
+                <a class="btn" href="https://github.com/Furina-star/leetcode-solutions" target="_blank" rel="noopener">
+                  <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-github" /></svg>
+                  <span>leetcode-solutions</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-heading">Tracked Topics</h3>
+              <p class="lc-copy">
+                Each solution is organized by pattern in Python with algorithm notes and Big-O time and space complexity
+                analysis.
+              </p>
+              <ul class="tag-list">
+                <li class="tag">Array &amp; Hashing</li>
+                <li class="tag">Two Pointers</li>
+                <li class="tag">Dynamic Programming</li>
+                <li class="tag">Linked List</li>
+                <li class="tag">Math</li>
+                <li class="tag">Graphs</li>
+                <li class="tag">Greedy</li>
+                <li class="tag">Pandas</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -714,11 +899,18 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>Michael Lorenz B. Bello · Philippines (UTC+8)</span>
-        <a href="https://github.com/Furina-star/Furina-star.github.io" target="_blank" rel="noopener">
-          Furina-star/Furina-star.github.io
-        </a>
+      <div class="container">
+        <div class="footer-inner">
+          <span>Michael Lorenz B. Bello · Philippines (UTC+8)</span>
+          <a href="https://github.com/Furina-star/Furina-star.github.io" target="_blank" rel="noopener">
+            Furina-star/Furina-star.github.io
+          </a>
+        </div>
+        <p class="footer-disclaimer">
+          Disclaimer: Furina and Genshin Impact are associated with HoYoverse (Cognosphere PTE. LTD.). League of Legends
+          is a trademark of Riot Games, Inc., and Minecraft is a trademark of Mojang AB. This is an unofficial,
+          non-commercial personal portfolio and is not affiliated with or endorsed by any rights holder.
+        </p>
       </div>
     </footer>
 
@@ -732,6 +924,6 @@
       <div id="lightboxFrame" class="lightbox-frame"></div>
     </dialog>
 
-    <script type="module" src="js/main.js?v=3"></script>
+    <script type="module" src="js/main.js?v=4"></script>
   </body>
 </html>

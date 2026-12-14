@@ -47,3 +47,4 @@ location.reload();
 - **Keyboard shortcuts:** Press `t` (outside text inputs and when the screenshot lightbox is closed) to toggle dark/light mode, and `Esc` to close the lightbox or mobile navigation drawer.
 - **Deployment:** Pushing to `main` publishes automatically via GitHub Pages with no build step.
 - **Profile avatar:** Loaded live from `https://github.com/Furina-star.png?size=160` so it stays synced with GitHub (requires network access to render locally).
+- **Project previews & LeetCode section:** `assets/previews/lol-analyst-bot.png` stores the confusion matrix for `league-of-legends-analyst-discord-bot`; LeetCode links and solved counts live separately in `#leetcode` outside `#projects`.
