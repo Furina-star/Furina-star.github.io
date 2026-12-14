@@ -505,6 +505,12 @@ h1.hero-name {
   background: #0c0c0c;
 }
 
+.project-media img.preview-contain-streamlit {
+  object-fit: contain;
+  object-position: center;
+  background: #0e1117;
+}
+
 .preview-trigger {
   display: block;
   width: 100%;
@@ -586,6 +592,14 @@ h1.hero-name {
   font-size: 0.72rem;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.project-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .badge-live {
@@ -673,6 +687,7 @@ h1.hero-name {
 }
 
 .lc-actions {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -687,12 +702,13 @@ h1.hero-name {
 /* About & Credentials */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .panel {
+  height: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 20px;
@@ -758,14 +774,13 @@ h1.hero-name {
   border: 1px solid var(--border);
   padding: 24px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 18px;
 }
 
 .contact-copy {
-  max-width: 56ch;
+  max-width: 66ch;
 }
 
 .contact-copy p {

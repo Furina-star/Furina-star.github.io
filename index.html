@@ -31,8 +31,8 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles/tokens.css?v=5" />
-    <link rel="stylesheet" href="styles/main.css?v=5" />
+    <link rel="stylesheet" href="styles/tokens.css?v=6" />
+    <link rel="stylesheet" href="styles/main.css?v=6" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -601,32 +601,25 @@
             <!-- 7. furina-fanart-image-classifier -->
             <article class="project-card" data-cat="ai">
               <div class="project-media">
-                <svg class="diagram-preview" viewBox="0 0 480 300" role="img" aria-label="furina-fanart-image-classifier Streamlit and 3-class MobileNet architecture">
-                  <rect width="480" height="300" fill="var(--surface-raised)" />
-                  <text x="24" y="34" fill="var(--muted)" font-family="var(--font-mono)" font-size="11.5" font-weight="600">STREAMLIT WEB APP · 3-CLASS MOBILENET (KERAS)</text>
-
-                  <rect x="24" y="54" width="164" height="156" fill="var(--surface)" stroke="var(--border-strong)" />
-                  <rect x="24" y="54" width="164" height="24" fill="var(--bg)" />
-                  <text x="34" y="70" fill="var(--cyan)" font-family="var(--font-mono)" font-size="11" font-weight="700">224×224 Input</text>
-                  <text x="34" y="106" fill="var(--fg)" font-family="var(--font-mono)" font-size="11">Drag &amp; Drop Fanart</text>
-                  <text x="34" y="132" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11">Pillow + NumPy</text>
-                  <text x="34" y="158" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11">Real-time confidence</text>
-
-                  <rect x="206" y="54" width="250" height="44" fill="var(--tint-green)" stroke="var(--green)" />
-                  <text x="220" y="80" fill="var(--green)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">0 · Furina</text>
-                  <text x="444" y="80" text-anchor="end" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="10.5">Target character</text>
-
-                  <rect x="206" y="110" width="250" height="44" fill="var(--tint-blue)" stroke="var(--blue)" />
-                  <text x="220" y="136" fill="var(--blue)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">1 · Not Furina</text>
-                  <text x="444" y="136" text-anchor="end" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="10">Hard negatives</text>
-
-                  <rect x="206" y="166" width="250" height="44" fill="var(--surface)" stroke="var(--border-strong)" />
-                  <text x="220" y="192" fill="var(--fg)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">2 · Junk Drawer</text>
-                  <text x="444" y="192" text-anchor="end" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">OOD rejection</text>
-
-                  <rect x="24" y="228" width="432" height="44" fill="var(--surface)" stroke="var(--border)" />
-                  <text x="38" y="254" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="11">3-class taxonomy prevents forced-choice false positives</text>
-                </svg>
+                <button
+                  class="preview-trigger"
+                  type="button"
+                  data-title="furina-fanart-image-classifier — Furina Fanart Sorter Streamlit App"
+                  aria-label="Enlarge furina-fanart-image-classifier Streamlit screenshot"
+                >
+                  <img
+                    class="preview-contain-streamlit"
+                    src="assets/previews/furina-classifier.png"
+                    alt="Furina Fanart Sorter Streamlit web UI with drag-and-drop image upload area"
+                    width="790"
+                    height="489"
+                    loading="lazy"
+                  />
+                  <span class="preview-zoom-hint">
+                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-expand" /></svg>
+                    <span>Zoom</span>
+                  </span>
+                </button>
               </div>
               <div class="project-body">
                 <div class="project-head">
@@ -639,7 +632,16 @@
                       title="View furina-fanart-image-classifier on GitHub"
                     >furina-fanart-image-classifier</a>
                   </h3>
-                  <span class="badge badge-type">Computer Vision</span>
+                  <div class="project-badges">
+                    <a
+                      class="badge badge-live badge-link"
+                      href="https://furina-fanart-image-classifier-r2cgvmhbbhz6ysemn9gtvy.streamlit.app/"
+                      target="_blank"
+                      rel="noopener"
+                      title="Open Furina Fanart Sorter live demo"
+                    >Live Demo ↗</a>
+                    <span class="badge badge-type">Computer Vision</span>
+                  </div>
                 </div>
                 <p class="project-desc">
                   Streamlit web app powered by a custom MobileNet (TensorFlow/Keras) classifier trained with hard
@@ -928,6 +930,6 @@
       <div id="lightboxFrame" class="lightbox-frame"></div>
     </dialog>
 
-    <script type="module" src="js/main.js?v=5"></script>
+    <script type="module" src="js/main.js?v=6"></script>
   </body>
 </html>

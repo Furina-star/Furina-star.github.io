@@ -63,6 +63,7 @@ test('1-to-1 featured public GitHub projects, live demo, email, and public resum
     'https://github.com/Furina-star/mc-seed-finder',
     'https://github.com/Furina-star/league-of-legends-analyst-discord-bot',
     'https://github.com/Furina-star/furina-fanart-image-classifier',
+    'https://furina-fanart-image-classifier-r2cgvmhbbhz6ysemn9gtvy.streamlit.app/',
     'https://leetcode.com/u/furina-star/',
     'https://github.com/Furina-star/leetcode-solutions',
     'bellomichael964@gmail.com',
@@ -96,6 +97,7 @@ test('visual preview assets exist and every <img> has alt, dimensions, and exist
     'assets/previews/house-price-regression.png',
     'assets/previews/lol-analyst-bot.jpg',
     'assets/previews/mc-seed-finder.jpg',
+    'assets/previews/furina-classifier.png',
   ];
 
   for (const asset of expectedAssets) {
@@ -105,7 +107,7 @@ test('visual preview assets exist and every <img> has alt, dimensions, and exist
 
   const html = readRepoFile('index.html');
   const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  assert.ok(imgs.length >= 5, `Expected at least 5 <img> elements for project previews, found ${imgs.length}`);
+  assert.ok(imgs.length >= 6, `Expected at least 6 <img> elements for project previews, found ${imgs.length}`);
 
   for (const imgTag of imgs) {
     const srcMatch = imgTag.match(/\bsrc=["']([^"']+)["']/i);
@@ -359,4 +361,32 @@ test('nav text-only hover, clickable project titles, hyprpage badge link, leetco
   assert.ok(footer.includes('Furina'), 'Footer disclaimer must mention Furina');
   assert.ok(footer.includes('Genshin Impact'), 'Footer disclaimer must mention Genshin Impact');
   assert.ok(footer.includes('HoYoverse'), 'Footer disclaimer must mention HoYoverse');
+});
+
+test('classifier preview + live demo, aligned panels, stacked contact actions, and softened light theme', () => {
+  const html = readRepoFile('index.html');
+  const css = readRepoFile('styles/main.css');
+  const tokens = readRepoFile('styles/tokens.css');
+
+  const classifierCard = html
+    .match(/<article\b[^>]*class=["'][^"']*\bproject-card\b[^"']*["'][^>]*>[\s\S]*?<\/article>/gi)
+    ?.find((card) => card.includes('furina-fanart-image-classifier'));
+  assert.ok(classifierCard, 'Expected furina-fanart-image-classifier card');
+  assert.match(classifierCard, /src=["']assets\/previews\/furina-classifier\.png["'][^>]*width=["']790["'][^>]*height=["']489["']/i);
+  assert.match(
+    classifierCard,
+    /<a\b[^>]*class=["'][^"']*\bbadge\b[^"']*\bbadge-live\b[^"']*\bbadge-link\b[^"']*["'][^>]*href=["']https:\/\/furina-fanart-image-classifier-r2cgvmhbbhz6ysemn9gtvy\.streamlit\.app\/["'][^>]*target=["']_blank["']/is,
+    'furina-fanart-image-classifier must include clickable Live Demo badge',
+  );
+  assert.ok(classifierCard.includes('Computer Vision'), 'Classifier card must retain Computer Vision badge');
+
+  assert.match(css, /\.contact-panel\s*\{[^}]*flex-direction:\s*column;/is, '.contact-panel must stack buttons below text');
+  assert.match(css, /\.about-grid\s*\{[^}]*align-items:\s*stretch;/is, '.about-grid panels must stretch to equal height');
+
+  const lightTheme = tokens.match(/\[data-theme='light'\]\s*\{[\s\S]*?\}/i)?.[0] || '';
+  assert.ok(lightTheme.includes('--surface: #f8f9fc;'), 'Light theme surface should be softened #f8f9fc');
+  assert.ok(lightTheme.includes('--blue: #4a6fb5;'), 'Light theme blue should be softened #4a6fb5');
+  assert.ok(lightTheme.includes('--green: #547a46;'), 'Light theme green should be softened #547a46');
+  assert.equal(lightTheme.includes('#ffffff'), false, 'Light theme must not use stark #ffffff');
+  assert.equal(lightTheme.includes('#2558c9'), false, 'Light theme must not use harsh #2558c9');
 });
