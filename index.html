@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Michael Bello (@Furina-star) — Computer Science student building verifiable systems in Rust, WebAssembly tools, native Linux utilities, and applied machine learning."
+      content="Michael Bello (@Furina-star) — Computer Science student building verifiable systems in Rust, native Linux utilities, and applied machine learning."
     />
     <meta name="theme-color" content="#16161e" />
     <title>Michael Bello · Systems, Linux &amp; Applied AI</title>
@@ -98,8 +98,8 @@
 
           <p class="hero-lead">
             Third-year Computer Science student at the University of Northern Philippines (BSCS '27). I build verifiable
-            software in <strong>Rust</strong>, interactive <strong>WebAssembly</strong> tools, native <strong>Linux</strong>
-            utilities, and practical <strong>Python</strong> machine learning pipelines.
+            software in <strong>Rust</strong>, native <strong>Linux</strong> desktop tooling, and practical
+            <strong>Python</strong> machine learning pipelines.
           </p>
 
           <div class="hero-cta">
@@ -146,48 +146,7 @@
           </div>
 
           <div class="projects-grid">
-            <!-- 1. hyprpage -->
-            <article class="project-card" data-cat="rust">
-              <div class="project-media">
-                <button
-                  class="preview-trigger"
-                  type="button"
-                  data-title="hyprpage — OS Page Replacement Simulator"
-                  aria-label="Enlarge hyprpage screenshot"
-                >
-                  <img
-                    src="assets/previews/hyprpage-simulate.png"
-                    alt="hyprpage simulator showing Hyprland-themed VRAM frames and page replacement steps"
-                    width="1280"
-                    height="900"
-                    loading="eager"
-                  />
-                  <span class="preview-zoom-hint">Click to zoom</span>
-                </button>
-              </div>
-              <div class="project-body">
-                <div class="project-head">
-                  <h3 class="project-title">hyprpage</h3>
-                  <span class="badge badge-live">Live Demo</span>
-                </div>
-                <p class="project-desc">
-                  Operating Systems page-replacement simulator (FIFO, LRU, LFU, MFU, OPT) modeled as a Hyprland VRAM
-                  cache, featuring Predict mode, Belady's anomaly detection, and a 200,000-string Lab.
-                </p>
-                <div class="project-metric">Rust → WebAssembly engine · 200,000-string Web Worker Lab</div>
-                <ul class="tag-list">
-                  <li class="tag">Rust</li>
-                  <li class="tag">WebAssembly</li>
-                  <li class="tag">TypeScript</li>
-                </ul>
-                <div class="project-actions">
-                  <a class="btn primary compact" href="https://furina-star.github.io/hyprpage/" target="_blank" rel="noopener">Live Demo</a>
-                  <a class="btn compact" href="https://github.com/Furina-star/hyprpage" target="_blank" rel="noopener">GitHub</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- 2. fast-rs -->
+            <!-- 1. fast-rs -->
             <article class="project-card" data-cat="rust">
               <div class="project-media">
                 <svg class="diagram-preview" viewBox="0 0 480 300" role="img" aria-label="fast-rs benchmark chart comparing 59,068 requests per second against FastAPI 4,392 requests per second">
@@ -236,7 +195,7 @@
               </div>
             </article>
 
-            <!-- 3. ghview -->
+            <!-- 2. ghview -->
             <article class="project-card" data-cat="rust">
               <div class="project-media">
                 <svg class="diagram-preview" viewBox="0 0 480 300" role="img" aria-label="ghview terminal UI heatmap preview">
@@ -325,7 +284,7 @@
               </div>
             </article>
 
-            <!-- 4. python-rust-transpiler -->
+            <!-- 3. python-rust-transpiler -->
             <article class="project-card" data-cat="rust">
               <div class="project-media">
                 <svg class="diagram-preview" viewBox="0 0 480 300" role="img" aria-label="python-rust-transpiler compiler pipeline from Source and Lexer to Rust Codegen">
@@ -377,7 +336,7 @@
               </div>
             </article>
 
-            <!-- 5. doodle-recognizer -->
+            <!-- 4. doodle-recognizer -->
             <article class="project-card" data-cat="ai">
               <div class="project-media">
                 <button
@@ -418,7 +377,7 @@
               </div>
             </article>
 
-            <!-- 6. house-price-regression -->
+            <!-- 5. house-price-regression -->
             <article class="project-card" data-cat="ai">
               <div class="project-media">
                 <button
@@ -455,6 +414,46 @@
                 </ul>
                 <div class="project-actions">
                   <a class="btn compact" href="https://github.com/Furina-star/house-price-regression" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. hyprpage -->
+            <article class="project-card" data-cat="rust">
+              <div class="project-media">
+                <button
+                  class="preview-trigger"
+                  type="button"
+                  data-title="hyprpage — OS Page Replacement Simulator"
+                  aria-label="Enlarge hyprpage screenshot"
+                >
+                  <img
+                    src="assets/previews/hyprpage-simulate.png"
+                    alt="hyprpage simulator showing Hyprland-themed VRAM frames and page replacement steps"
+                    width="1280"
+                    height="900"
+                    loading="lazy"
+                  />
+                  <span class="preview-zoom-hint">Click to zoom</span>
+                </button>
+              </div>
+              <div class="project-body">
+                <div class="project-head">
+                  <h3 class="project-title">hyprpage</h3>
+                  <span class="badge badge-live">Live Demo</span>
+                </div>
+                <p class="project-desc">
+                  Operating Systems page-replacement simulator (FIFO, LRU, LFU, MFU, OPT) modeled as a Hyprland VRAM
+                  cache, featuring Predict mode, Belady's anomaly detection, and a 200,000-string Lab.
+                </p>
+                <div class="project-metric">Rust page-replacement engine · 200,000-string simulation Lab</div>
+                <ul class="tag-list">
+                  <li class="tag">Rust</li>
+                  <li class="tag">OS Algorithms</li>
+                </ul>
+                <div class="project-actions">
+                  <a class="btn primary compact" href="https://furina-star.github.io/hyprpage/" target="_blank" rel="noopener">Live Demo</a>
+                  <a class="btn compact" href="https://github.com/Furina-star/hyprpage" target="_blank" rel="noopener">GitHub</a>
                 </div>
               </div>
             </article>
@@ -508,8 +507,6 @@
                 <ul class="tag-list">
                   <li class="tag">Rust</li>
                   <li class="tag">Python</li>
-                  <li class="tag">TypeScript</li>
-                  <li class="tag">SQL</li>
                   <li class="tag">Java</li>
                   <li class="tag">Dart</li>
                 </ul>
@@ -519,7 +516,6 @@
                 <div class="stack-label">Systems, Compilers &amp; Web</div>
                 <ul class="tag-list">
                   <li class="tag">Tokio</li>
-                  <li class="tag">WebAssembly</li>
                   <li class="tag">Ratatui</li>
                   <li class="tag">Proc Macros</li>
                   <li class="tag">FastAPI</li>
