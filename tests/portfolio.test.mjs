@@ -66,6 +66,7 @@ test('1-to-1 featured public GitHub projects, live demo, email, and public resum
     'https://furina-fanart-image-classifier-r2cgvmhbbhz6ysemn9gtvy.streamlit.app/',
     'https://leetcode.com/u/furina-star/',
     'https://github.com/Furina-star/leetcode-solutions',
+    'https://www.linkedin.com/in/michael-lorenz-bello-2424b4456/',
     'bellomichael964@gmail.com',
     'assets/Michael-Bello_Resume_Public.pdf',
   ];
@@ -389,4 +390,22 @@ test('classifier preview + live demo, aligned panels, stacked contact actions, a
   assert.ok(lightTheme.includes('--green: #547a46;'), 'Light theme green should be softened #547a46');
   assert.equal(lightTheme.includes('#ffffff'), false, 'Light theme must not use stark #ffffff');
   assert.equal(lightTheme.includes('#2558c9'), false, 'Light theme must not use harsh #2558c9');
+});
+
+test('LinkedIn link present in #contact and public resume without leaking private data', () => {
+  const html = readRepoFile('index.html');
+  const publicResume = readRepoFile('resume/public-resume.html');
+  const linkedInUrl = 'https://www.linkedin.com/in/michael-lorenz-bello-2424b4456/';
+
+  const contactSection = html.match(/<section\b[^>]*id=["']contact["'][^>]*>[\s\S]*?<\/section>/i)?.[0] || '';
+  assert.ok(contactSection, 'Expected <section id="contact"> in index.html');
+  assert.match(
+    contactSection,
+    /<a\b[^>]*href=["']https:\/\/www\.linkedin\.com\/in\/michael-lorenz-bello-2424b4456\/["'][^>]*target=["']_blank["'][^>]*aria-label=["']LinkedIn profile["']/is,
+    '#contact must include LinkedIn external icon link with aria-label',
+  );
+  assert.ok(contactSection.includes('#ic-linkedin'), '#contact LinkedIn button must reference #ic-linkedin');
+
+  assert.ok(publicResume.includes(linkedInUrl), 'Public resume HTML must include LinkedIn URL');
+  assert.equal(/928-383|Ilocos Sur/i.test(publicResume), false, 'Public resume must not leak phone or address');
 });
