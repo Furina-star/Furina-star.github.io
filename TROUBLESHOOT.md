@@ -46,3 +46,4 @@ location.reload();
 - **Stale CSS or JS after deploy:** Hard-refresh (`Ctrl+Shift+R`) to bypass GitHub Pages CDN caching.
 - **Keyboard shortcuts:** Press `t` (outside text inputs and when the screenshot lightbox is closed) to toggle dark/light mode, and `Esc` to close the lightbox or mobile navigation drawer.
 - **Deployment:** Pushing to `main` publishes automatically via GitHub Pages with no build step.
+- **Profile avatar:** Loaded live from `https://github.com/Furina-star.png?size=160` so it stays synced with GitHub (requires network access to render locally).

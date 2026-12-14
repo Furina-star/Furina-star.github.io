@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Michael Bello (@Furina-star) — Computer Science student building verifiable systems in Rust, native Linux utilities, and applied machine learning."
+      content="Michael Bello (@Furina-star) — Computer Science student building systems in Rust, native Linux utilities, and applied machine learning."
     />
     <meta name="theme-color" content="#16161e" />
     <title>Michael Bello · Systems, Linux &amp; Applied AI</title>
@@ -31,8 +31,8 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles/tokens.css?v=2" />
-    <link rel="stylesheet" href="styles/main.css?v=2" />
+    <link rel="stylesheet" href="styles/tokens.css?v=3" />
+    <link rel="stylesheet" href="styles/main.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -97,18 +97,9 @@
         </nav>
 
         <div class="nav-actions">
-          <a
-            class="btn primary compact"
-            href="assets/Michael-Bello_Resume_Public.pdf"
-            download="Michael-Bello_Resume_Public.pdf"
-            title="Download public PDF resume"
-          >
-            <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-download" /></svg>
-            <span>Resume</span>
-          </a>
           <button
             id="themeToggle"
-            class="btn compact icon-only"
+            class="btn compact icon-only theme-toggle"
             type="button"
             aria-pressed="false"
             aria-label="Switch to light theme"
@@ -135,11 +126,6 @@
       <a class="nav-link" href="#projects">Projects</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#contact">Contact</a>
-      <a
-        class="nav-link"
-        href="assets/Michael-Bello_Resume_Public.pdf"
-        download="Michael-Bello_Resume_Public.pdf"
-      >Resume (PDF)</a>
     </nav>
 
     <main id="main-content">
@@ -150,61 +136,45 @@
             Computer Science Student · Systems, Linux &amp; Applied AI
           </span>
 
-          <h1 class="hero-title">Building fast Rust systems, OS visualizers, and applied ML tools.</h1>
+          <div class="hero-profile">
+            <img
+              class="hero-avatar"
+              src="https://github.com/Furina-star.png?size=160"
+              alt="Michael Bello (@Furina-star) GitHub profile picture"
+              width="76"
+              height="76"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <div class="hero-identity">
+              <h1 class="hero-name">Michael Bello</h1>
+              <a
+                class="hero-handle"
+                href="https://github.com/Furina-star"
+                target="_blank"
+                rel="noopener"
+              >@Furina-star</a>
+            </div>
+          </div>
 
           <p class="hero-lead">
-            Computer Science student at the University of Northern Philippines (BSCS '27). I build verifiable software
-            in <strong>Rust</strong>, native <strong>Linux</strong> desktop tooling, and practical <strong>Python</strong>
+            Computer Science student at the University of Northern Philippines. I build software in
+            <strong>Rust</strong>, native <strong>Linux</strong> desktop tooling, and practical <strong>Python</strong>
             machine learning pipelines.
           </p>
 
-          <div class="hero-cta">
-            <a class="btn primary" href="#projects">
-              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-arrow-down" /></svg>
-              <span>Projects</span>
-            </a>
-            <a
-              class="btn"
-              href="assets/Michael-Bello_Resume_Public.pdf"
-              download="Michael-Bello_Resume_Public.pdf"
-            >
-              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-download" /></svg>
-              <span>Resume</span>
-            </a>
-            <a
-              class="btn icon-only"
-              href="https://github.com/Furina-star"
-              target="_blank"
-              rel="noopener"
-              aria-label="GitHub profile"
-              title="GitHub (@Furina-star)"
-            >
-              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ic-github" /></svg>
-            </a>
-            <button
-              class="btn icon-only"
-              type="button"
-              data-action="copy-email"
-              aria-label="Copy email address"
-              title="Copy bellomichael964@gmail.com"
-            >
-              <svg class="icon icon-copy" width="16" height="16" aria-hidden="true"><use href="#ic-copy" /></svg>
-              <svg class="icon icon-check" width="16" height="16" aria-hidden="true"><use href="#ic-check" /></svg>
-            </button>
-          </div>
-
           <div class="proof-strip">
             <div class="proof-card">
-              <div class="proof-value">6 Public Builds</div>
-              <div class="proof-label">Matched 1-to-1 with GitHub profile &amp; systems work</div>
+              <div class="proof-value">Systems &amp; Compilers</div>
+              <div class="proof-label">Async Rust web framework (fast-rs), indentation-aware Python-to-Rust lexer, and OS paging simulator (hyprpage).</div>
             </div>
             <div class="proof-card">
-              <div class="proof-value">59k req/s</div>
-              <div class="proof-label">fast-rs vs. 4.4k req/s FastAPI baseline (13.45×)</div>
+              <div class="proof-value">Linux &amp; Terminal Tooling</div>
+              <div class="proof-label">Native Ratatui GitHub dashboard (ghview) with local-cached instant startup and live theme reloading.</div>
             </div>
             <div class="proof-card">
-              <div class="proof-value">87.67% Acc</div>
-              <div class="proof-label">Pure-NumPy ANN trained on 50,000 Quick, Draw! sketches</div>
+              <div class="proof-value">Applied Machine Learning</div>
+              <div class="proof-label">From-scratch pure-NumPy neural network (doodle-recognizer) and multi-phase scikit-learn regression pipelines.</div>
             </div>
           </div>
         </div>
@@ -762,6 +732,6 @@
       <div id="lightboxFrame" class="lightbox-frame"></div>
     </dialog>
 
-    <script type="module" src="js/main.js?v=2"></script>
+    <script type="module" src="js/main.js?v=3"></script>
   </body>
 </html>

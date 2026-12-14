@@ -262,3 +262,30 @@ test('local CSS and JS assets in index.html carry cache-busting query versions',
     assert.match(html, pattern, `Expected cache-busting ?v= query string matching ${pattern}`);
   }
 });
+
+test('header omits resume button, theme toggle is borderless, and hero shows profile + domain cards', () => {
+  const html = readRepoFile('index.html');
+  const css = readRepoFile('styles/main.css');
+
+  const headerMatch = html.match(/<header\b[^>]*class=["'][^"']*site-header[^"']*["'][^>]*>[\s\S]*?<\/header>/i);
+  assert.ok(headerMatch, 'Expected <header class="site-header"> in index.html');
+  assert.equal(/Michael-Bello_Resume_Public\.pdf|Resume/i.test(headerMatch[0]), false, 'Header must not include Resume button');
+
+  assert.match(headerMatch[0], /id=["']themeToggle["'][^>]*class=["'][^"']*\btheme-toggle\b/i, '#themeToggle should carry theme-toggle class');
+  assert.match(css, /\.btn\.theme-toggle\s*\{[^}]*border:\s*0;[^}]*background:\s*transparent;/is, '.btn.theme-toggle must be borderless with transparent background');
+
+  const heroMatch = html.match(/<section\b[^>]*id=["']top["'][^>]*>[\s\S]*?<\/section>/i);
+  assert.ok(heroMatch, 'Expected <section id="top"> in index.html');
+  assert.ok(heroMatch[0].includes('https://github.com/Furina-star.png'), 'Hero must include GitHub profile image');
+  assert.match(heroMatch[0], /<h1\b[^>]*class=["'][^"']*\bhero-name\b[^"']*["'][^>]*>Michael Bello<\/h1>/i);
+  assert.ok(heroMatch[0].includes('@Furina-star'), 'Hero must include @Furina-star handle');
+
+  assert.equal(html.includes('Building fast Rust systems, OS visualizers, and applied ML tools.'), false, 'Old hero headline must be removed');
+  assert.equal(html.includes('hero-cta'), false, 'Hero CTA buttons must be removed');
+  assert.equal(html.includes("(BSCS '27)"), false, "(BSCS '27) must be removed");
+  assert.equal(/verifiable/i.test(html), false, '"verifiable" must be removed');
+
+  assert.ok(heroMatch[0].includes('Systems &amp; Compilers'), 'Proof strip must include Systems & Compilers');
+  assert.ok(heroMatch[0].includes('Linux &amp; Terminal Tooling'), 'Proof strip must include Linux & Terminal Tooling');
+  assert.ok(heroMatch[0].includes('Applied Machine Learning'), 'Proof strip must include Applied Machine Learning');
+});

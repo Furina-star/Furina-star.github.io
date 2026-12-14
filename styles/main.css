@@ -257,6 +257,19 @@ a:hover {
   padding: 0;
 }
 
+.btn.theme-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--fg-dim);
+}
+
+.btn.theme-toggle:hover,
+.btn.theme-toggle:active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--blue);
+}
+
 .btn.menu-btn {
   display: none;
 }
@@ -301,14 +314,49 @@ a:hover {
   background: var(--green);
 }
 
-.hero-title {
-  margin-top: 16px;
-  max-width: 19ch;
-  font-size: clamp(2rem, 4.4vw, 3.05rem);
+.hero-profile {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-avatar {
+  width: 76px;
+  height: 76px;
+  display: block;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+}
+
+.hero-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+h1.hero-name {
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   color: var(--fg);
+}
+
+.hero-handle {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  width: fit-content;
+}
+
+.hero-handle:hover {
+  color: var(--blue);
+  text-decoration: none;
 }
 
 .hero-lead {
@@ -318,16 +366,8 @@ a:hover {
   color: var(--fg-dim);
 }
 
-.hero-cta {
-  margin-top: 22px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
 .proof-strip {
-  margin-top: 32px;
+  margin-top: 26px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
@@ -341,7 +381,7 @@ a:hover {
 
 .proof-value {
   font-family: var(--font-mono);
-  font-size: 1.3rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--blue);
   line-height: 1.25;
@@ -765,6 +805,15 @@ a:hover {
 
   .hero {
     padding: 34px 0 26px;
+  }
+
+  .hero-profile {
+    gap: 14px;
+  }
+
+  .hero-avatar {
+    width: 64px;
+    height: 64px;
   }
 
   .section {
