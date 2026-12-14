@@ -1,0 +1,203 @@
+// Reproducing and regression tests for portfolio privacy, assets, CSS selectors, typography, and JS state helpers.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// Read a UTF-8 file relative to the repository root.
+function readRepoFile(relPath) {
+  return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
+}
+
+// Extract linked local stylesheet paths from index.html.
+function getLinkedStylesheets(html) {
+  const matches = [...html.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]+href=["']([^"']+)["']/gi)];
+  return matches.map((m) => m[1]).filter((href) => !href.startsWith('http'));
+}
+
+// Extract unique CSS #id selectors (ignoring hex colors and attribute values).
+function extractCssIdSelectors(css) {
+  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const selectorBlocks = stripped.match(/[^{}]+(?=\{)/g) || [];
+  const ids = new Set();
+
+  for (const block of selectorBlocks) {
+    const matches = block.match(/#([a-zA-Z_-][a-zA-Z0-9_-]*)/g) || [];
+    for (const id of matches) {
+      ids.add(id.slice(1));
+    }
+  }
+  return [...ids];
+}
+
+// Load js/state.js dynamically so missing module fails tests cleanly during TDD red phase.
+async function loadStateModule() {
+  const statePath = path.join(ROOT, 'js', 'state.js');
+  return import(pathToFileURL(statePath).href);
+}
+
+test('no private repositories or sensitive personal data leaked in index.html', () => {
+  const html = readRepoFile('index.html');
+  const forbidden = /kunon|furina-dotfiles|vigango|docbrief|0168|Labut|Santa,\s*Ilocos\s*Sur|928-383|Lagro|hidenoritabata|drive\.google\.com/i;
+  const match = html.match(forbidden);
+  assert.equal(match, null, `Found forbidden private/sensitive content: ${match?.[0]}`);
+});
+
+test('1-to-1 featured public GitHub projects, live demo, email, and public resume link present', () => {
+  const html = readRepoFile('index.html');
+  const requiredUrls = [
+    'https://github.com/Furina-star/hyprpage',
+    'https://furina-star.github.io/hyprpage/',
+    'https://github.com/Furina-star/fast-rs',
+    'https://github.com/Furina-star/ghview',
+    'https://github.com/Furina-star/python-rust-transpiler',
+    'https://github.com/Furina-star/doodle-recognizer',
+    'https://github.com/Furina-star/house-price-regression',
+    'bellomichael964@gmail.com',
+    'assets/Michael-Bello_Resume_Public.pdf',
+  ];
+
+  for (const url of requiredUrls) {
+    assert.ok(html.includes(url), `Missing required reference in index.html: ${url}`);
+  }
+});
+
+test('every CSS #id selector in linked stylesheets exists in index.html', () => {
+  const html = readRepoFile('index.html');
+  const stylesheets = getLinkedStylesheets(html);
+  assert.ok(stylesheets.length > 0, 'Expected at least one local stylesheet');
+
+  for (const sheet of stylesheets) {
+    const css = readRepoFile(sheet);
+    const ids = extractCssIdSelectors(css);
+    for (const id of ids) {
+      const idPattern = new RegExp(`id=["']${id}["']`);
+      assert.ok(idPattern.test(html), `Dead CSS selector #${id} in ${sheet} (not found in index.html)`);
+    }
+  }
+});
+
+test('visual preview assets exist and every <img> has alt, dimensions, and existing src', () => {
+  const expectedAssets = [
+    'assets/previews/hyprpage-simulate.png',
+    'assets/previews/doodle-recognizer.png',
+    'assets/previews/house-price-regression.png',
+  ];
+
+  for (const asset of expectedAssets) {
+    const full = path.join(ROOT, asset);
+    assert.ok(fs.existsSync(full) && fs.statSync(full).size > 0, `Missing preview asset: ${asset}`);
+  }
+
+  const html = readRepoFile('index.html');
+  const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+  assert.ok(imgs.length >= 3, `Expected at least 3 <img> elements for project previews, found ${imgs.length}`);
+
+  for (const imgTag of imgs) {
+    const srcMatch = imgTag.match(/\bsrc=["']([^"']+)["']/i);
+    const altMatch = imgTag.match(/\balt=["']([^"']+)["']/i);
+    const widthMatch = imgTag.match(/\bwidth=["'](\d+)["']/i);
+    const heightMatch = imgTag.match(/\bheight=["'](\d+)["']/i);
+
+    assert.ok(srcMatch, `<img> missing src: ${imgTag}`);
+    assert.ok(altMatch && altMatch[1].trim().length > 0, `<img> missing descriptive alt: ${imgTag}`);
+    assert.ok(widthMatch && Number(widthMatch[1]) > 0, `<img> missing numeric width: ${imgTag}`);
+    assert.ok(heightMatch && Number(heightMatch[1]) > 0, `<img> missing numeric height: ${imgTag}`);
+
+    if (!srcMatch[1].startsWith('http') && !srcMatch[1].startsWith('data:')) {
+      const assetPath = path.join(ROOT, srcMatch[1]);
+      assert.ok(fs.existsSync(assetPath), `<img> src does not exist on disk: ${srcMatch[1]}`);
+    }
+  }
+});
+
+test('typographic hierarchy distinguishes h1 from body font size', () => {
+  const html = readRepoFile('index.html');
+  const css = getLinkedStylesheets(html).map(readRepoFile).join('\n');
+
+  const flatReset = /h1,\s*h2,\s*h3,\s*h4\s*\{[^}]*font-size:\s*13px/i.test(css);
+  assert.equal(flatReset, false, 'Headings must not be flattened to 13px');
+  assert.match(css, /h1|\.hero-title/, 'Expected dedicated styling for h1 or .hero-title');
+});
+
+test('copy-email state helper prevents timer overlap and label corruption on rapid clicks', async () => {
+  const { createCopyFeedbackState } = await loadStateModule();
+  const timers = [];
+  let nextId = 1;
+
+  // Deterministic fake timer registry to test rapid repeat clicks.
+  const scheduler = {
+    set(fn, ms) {
+      const id = nextId++;
+      timers.push({ id, fn, ms, cleared: false });
+      return id;
+    },
+    clear(id) {
+      const entry = timers.find((t) => t.id === id);
+      if (entry) entry.cleared = true;
+    },
+  };
+
+  const labels = [];
+  const statuses = [];
+  const state = createCopyFeedbackState(scheduler);
+
+  state.trigger('Copy Email', (text) => labels.push(text), (visible) => statuses.push(visible));
+  // Rapid second click while button still reads "Copied!" must preserve "Copy Email" and clear first timer.
+  state.trigger('Copied!', (text) => labels.push(text), (visible) => statuses.push(visible));
+
+  assert.equal(timers.length, 2);
+  assert.equal(timers[0].cleared, true, 'Prior timer should be cleared on rapid click');
+  assert.equal(timers[1].cleared, false);
+
+  timers[1].fn();
+  assert.equal(labels.at(-1), 'Copy Email', 'Original button label must be restored, never "Copied!"');
+  assert.equal(statuses.at(-1), false, 'Status banner should hide after timeout');
+});
+
+test('filterProjects state helper counts categories and falls back to all on invalid filter', async () => {
+  const { computeProjectFilter } = await loadStateModule();
+  const categories = [
+    ['rust'], // hyprpage
+    ['rust'], // fast-rs
+    ['rust'], // ghview
+    ['rust'], // python-rust-transpiler
+    ['ai'],   // doodle-recognizer
+    ['ai'],   // house-price-regression
+  ];
+
+  const allRes = computeProjectFilter(categories, 'all');
+  assert.equal(allRes.filter, 'all');
+  assert.equal(allRes.shownCount, 6);
+  assert.deepEqual(allRes.visible, [true, true, true, true, true, true]);
+
+  const rustRes = computeProjectFilter(categories, 'rust');
+  assert.equal(rustRes.filter, 'rust');
+  assert.equal(rustRes.shownCount, 4);
+  assert.deepEqual(rustRes.visible, [true, true, true, true, false, false]);
+
+  const aiRes = computeProjectFilter(categories, 'ai');
+  assert.equal(aiRes.filter, 'ai');
+  assert.equal(aiRes.shownCount, 2);
+  assert.deepEqual(aiRes.visible, [false, false, false, false, true, true]);
+
+  const invalidRes = computeProjectFilter(categories, 'unknown');
+  assert.equal(invalidRes.filter, 'all');
+  assert.equal(invalidRes.shownCount, 6);
+});
+
+test('theme persistence helper resolves stored values, system preference, and toggle', async () => {
+  const { resolveTheme, toggleTheme } = await loadStateModule();
+
+  assert.equal(resolveTheme('light', true), 'light');
+  assert.equal(resolveTheme('dark', false), 'dark');
+  assert.equal(resolveTheme('bogus', false), 'light');
+  assert.equal(resolveTheme(null, true), 'dark');
+  assert.equal(resolveTheme(null, false), 'light');
+  assert.equal(toggleTheme('dark'), 'light');
+  assert.equal(toggleTheme('light'), 'dark');
+});
