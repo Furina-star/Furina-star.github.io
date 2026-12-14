@@ -1,0 +1,334 @@
+<!doctype html>
+<!-- Single-page ATS-friendly public resume for Michael Lorenz B. Bello (no private address or phone). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Michael Lorenz B. Bello — Public Resume</title>
+    <style>
+      @page {
+        size: letter;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 8.5in;
+        height: 11in;
+        background: #ffffff;
+        color: #111827;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        font-size: 9.7pt;
+        line-height: 1.38;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 8.5in;
+        height: 11in;
+        padding: 0.48in 0.56in;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        overflow: hidden;
+      }
+
+      .header {
+        border-bottom: 1.5px solid #2563eb;
+        padding-bottom: 8px;
+      }
+
+      .name {
+        font-size: 20pt;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #0f172a;
+        line-height: 1.12;
+      }
+
+      .role {
+        margin-top: 2px;
+        font-size: 10.5pt;
+        font-weight: 600;
+        color: #2563eb;
+      }
+
+      .contact {
+        margin-top: 5px;
+        font-size: 8.9pt;
+        color: #334155;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+      }
+
+      .contact a {
+        color: #1e40af;
+        text-decoration: none;
+      }
+
+      .sep {
+        color: #94a3b8;
+      }
+
+      .summary {
+        font-size: 9.4pt;
+        color: #1f2937;
+      }
+
+      .section {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .section-title {
+        font-size: 9.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #2563eb;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 2px;
+      }
+
+      .edu-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .edu-main {
+        font-weight: 600;
+        color: #0f172a;
+      }
+
+      .edu-sub {
+        color: #334155;
+        font-size: 9.2pt;
+      }
+
+      .date {
+        font-size: 8.8pt;
+        color: #475569;
+        white-space: nowrap;
+      }
+
+      .skills-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 9.2pt;
+      }
+
+      .skills-list strong {
+        color: #0f172a;
+      }
+
+      .projects {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .proj-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .proj-name {
+        font-weight: 700;
+        font-size: 9.8pt;
+        color: #0f172a;
+      }
+
+      .proj-stack {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 8.2pt;
+        color: #334155;
+      }
+
+      .proj-url {
+        font-size: 8.4pt;
+        color: #1e40af;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .proj-desc {
+        margin-top: 2px;
+        font-size: 9.15pt;
+        color: #1f2937;
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 9.1pt;
+        color: #334155;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1 class="name">Michael Lorenz B. Bello</h1>
+        <div class="role">Computer Science Student · Systems, Linux &amp; Applied AI</div>
+        <div class="contact">
+          <a href="mailto:bellomichael964@gmail.com">bellomichael964@gmail.com</a>
+          <span class="sep">|</span>
+          <a href="https://github.com/Furina-star">github.com/Furina-star</a>
+          <span class="sep">|</span>
+          <a href="https://furina-star.github.io/">furina-star.github.io</a>
+          <span class="sep">|</span>
+          <span>Philippines (UTC+8)</span>
+        </div>
+      </header>
+
+      <p class="summary">
+        Third-year Computer Science student (BSCS '27) focused on building fast, verifiable systems software in Rust,
+        interactive WebAssembly tools, native Linux utilities, and applied machine learning pipelines.
+      </p>
+
+      <section class="section">
+        <h2 class="section-title">Education &amp; Honors</h2>
+        <div class="edu-row">
+          <div>
+            <span class="edu-main">University of Northern Philippines</span>
+            <span class="edu-sub">— B.S. in Computer Science</span>
+          </div>
+          <span class="date">Aug 2023 – Expected 2027</span>
+        </div>
+        <div class="edu-row">
+          <div>
+            <span class="edu-main">Academic Excellence Award (Silver)</span>
+            <span class="edu-sub">— University of Northern Philippines</span>
+          </div>
+          <span class="date">2025 – 2026</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-list">
+          <div><strong>Languages:</strong> Rust, Python, TypeScript, SQL, Java, Dart</div>
+          <div><strong>Systems &amp; Web:</strong> Tokio, WebAssembly, Ratatui, Proc Macros, FastAPI, Linux</div>
+          <div><strong>AI &amp; Data:</strong> NumPy, scikit-learn, pandas, Matplotlib / Seaborn, Gradio</div>
+          <div><strong>Tooling:</strong> Git, GitHub Actions, Cargo, HTML / CSS</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Featured Public Projects</h2>
+        <div class="projects">
+          <article>
+            <div class="proj-head">
+              <div>
+                <span class="proj-name">hyprpage</span>
+                <span class="proj-stack">· Rust, WebAssembly, TypeScript</span>
+              </div>
+              <a class="proj-url" href="https://github.com/Furina-star/hyprpage">github.com/Furina-star/hyprpage</a>
+            </div>
+            <p class="proj-desc">
+              OS page-replacement simulator (FIFO, LRU, LFU, MFU, OPT) built on a Rust-to-WASM engine and vanilla
+              TypeScript UI with Predict mode, Belady's anomaly detection, and a 200,000-string Web Worker Lab
+              (live at furina-star.github.io/hyprpage/).
+            </p>
+          </article>
+
+          <article>
+            <div class="proj-head">
+              <div>
+                <span class="proj-name">fast-rs</span>
+                <span class="proj-stack">· Rust, Tokio, Proc Macros, OpenAPI</span>
+              </div>
+              <a class="proj-url" href="https://github.com/Furina-star/fast-rs">github.com/Furina-star/fast-rs</a>
+            </div>
+            <p class="proj-desc">
+              Compile-time, FastAPI-inspired async web micro-framework across 4 crates with procedural macro routing,
+              zero-copy httparse parsing, typed extractors, and automatic OpenAPI /docs; achieved 59,068 req/s
+              (0.83 ms avg latency) vs. 4,392 req/s FastAPI baseline (13.45x) in oha benchmarks.
+            </p>
+          </article>
+
+          <article>
+            <div class="proj-head">
+              <div>
+                <span class="proj-name">ghview</span>
+                <span class="proj-stack">· Rust, Ratatui, Linux</span>
+              </div>
+              <a class="proj-url" href="https://github.com/Furina-star/ghview">github.com/Furina-star/ghview</a>
+            </div>
+            <p class="proj-desc">
+              Terminal GitHub contribution dashboard that adapts from a compact card to a full layout by terminal
+              width, caches contribution data locally for instant startup with background refresh, and live-reloads
+              Matugen themes.
+            </p>
+          </article>
+
+          <article>
+            <div class="proj-head">
+              <div>
+                <span class="proj-name">python-rust-transpiler</span>
+                <span class="proj-stack">· Rust 2024, Compilers</span>
+              </div>
+              <a class="proj-url" href="https://github.com/Furina-star/python-rust-transpiler">github.com/Furina-star/python-rust-transpiler</a>
+            </div>
+            <p class="proj-desc">
+              Compiler targeting a statically typed Python-like subset into Rust; completed indentation-aware lexer,
+              positioned token spans, and structured diagnostics, with syntax analysis and proc-macro codegen next.
+            </p>
+          </article>
+
+          <article>
+            <div class="proj-head">
+              <div>
+                <span class="proj-name">doodle-recognizer</span>
+                <span class="proj-stack">· Python, NumPy, Gradio</span>
+              </div>
+              <a class="proj-url" href="https://github.com/Furina-star/doodle-recognizer">github.com/Furina-star/doodle-recognizer</a>
+            </div>
+            <p class="proj-desc">
+              Feedforward ANN (784→64→32→10 ReLU/Softmax) built from scratch in pure NumPy with gradient checking,
+              L2 regularization, and early stopping on 50,000 Quick, Draw! samples (87.67% test accuracy; 87.81%
+              validation) and a live Gradio sketchpad demo.
+            </p>
+          </article>
+
+          <article>
+            <div class="proj-head">
+              <div>
+                <span class="proj-name">house-price-regression</span>
+                <span class="proj-stack">· Python, scikit-learn, pandas</span>
+              </div>
+              <a class="proj-url" href="https://github.com/Furina-star/house-price-regression">github.com/Furina-star/house-price-regression</a>
+            </div>
+            <p class="proj-desc">
+              Two-phase regression pipeline progressing from California Housing baseline modeling and feature
+              engineering to Ames Housing missing-value imputation, categorical encoding, log transforms, and Lasso
+              regularization.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Languages</h2>
+        <div class="footer-row">
+          <span><strong>Filipino</strong> (Native) · <strong>English</strong> (Proficient)</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
