@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- Monochrome two-column public resume matching Michael Lorenz B. Bello's original format (no private address or phone). -->
+<!-- Classic single-column monochrome public resume for Michael Lorenz B. Bello (no address, phone, or photo). -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Michael Lorenz B Bello — Public Resume</title>
+    <title>Michael Lorenz B. Bello — Public Resume</title>
     <style>
       @page {
         size: letter;
@@ -22,9 +22,9 @@
         width: 8.5in;
         height: 11in;
         background: #ffffff;
-        color: #222222;
+        color: #1f1f1f;
         font-family: 'Inter', Arial, Helvetica, sans-serif;
-        font-size: 9pt;
+        font-size: 9.7pt;
         line-height: 1.38;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -33,277 +33,330 @@
       .page {
         width: 8.5in;
         height: 11in;
-        padding: 0.5in 0.55in;
+        padding: 0.44in 0.54in;
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: 11px;
         overflow: hidden;
       }
 
-      .two-col {
-        display: grid;
-        grid-template-columns: 64% 31%;
-        column-gap: 5%;
-        align-items: start;
+      .header {
+        text-align: center;
+        padding-bottom: 4px;
       }
 
       .name {
         font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
-        font-size: 24pt;
+        font-size: 27pt;
         font-weight: 700;
         line-height: 1.1;
+        letter-spacing: -0.01em;
         color: #000000;
-        margin-bottom: 8px;
       }
 
-      .summary {
-        font-size: 9pt;
-        line-height: 1.42;
-        color: #222222;
+      .role {
+        margin-top: 4px;
+        font-size: 10.2pt;
+        font-weight: 600;
+        color: #3a3a3a;
       }
 
-      .contact-block {
-        font-size: 8.6pt;
-        line-height: 1.48;
-        color: #222222;
+      .contact {
+        margin-top: 5px;
+        font-size: 9.2pt;
+        color: #1f1f1f;
       }
 
-      .contact-block a {
-        color: #111111;
-        font-weight: 700;
+      .contact a {
+        color: #000000;
         text-decoration: underline;
       }
 
-      .col-left {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
+      .sep {
+        color: #3a3a3a;
+        margin: 0 6px;
       }
 
-      .col-right {
+      .section {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 5px;
       }
 
-      .section-label {
-        font-family: 'Inter', Arial, Helvetica, sans-serif;
-        font-size: 8.5pt;
+      .section-title {
+        font-size: 10pt;
         font-weight: 700;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #000000;
-        margin-bottom: 10px;
+        border-bottom: 1px solid #000000;
+        padding-bottom: 2px;
+        margin-bottom: 2px;
       }
 
-      .edu-entry {
-        margin-bottom: 9px;
+      .row-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
       }
 
-      .edu-entry:last-child {
-        margin-bottom: 0;
-      }
-
-      .serif-heading {
+      .item-title {
         font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
-        font-size: 9.7pt;
+        font-size: 10pt;
         font-weight: 700;
-        line-height: 1.32;
         color: #000000;
       }
 
-      .edu-date {
+      .item-stack {
+        font-family: 'Inter', Arial, Helvetica, sans-serif;
+        font-size: 9.4pt;
         font-weight: 400;
+        font-style: italic;
+        color: #3a3a3a;
       }
 
-      .edu-date em {
-        font-style: italic;
+      .item-meta {
+        font-size: 9.2pt;
+        color: #3a3a3a;
+        white-space: nowrap;
+      }
+
+      .item-links {
+        font-size: 9.1pt;
+        white-space: nowrap;
+      }
+
+      .item-links a {
+        color: #000000;
+        font-weight: 600;
+        text-decoration: underline;
+      }
+
+      .edu-sub {
+        font-size: 9.4pt;
+        color: #1f1f1f;
+      }
+
+      .edu-sub strong {
+        color: #000000;
+      }
+
+      .skills-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 9.5pt;
+      }
+
+      .skills-list strong {
+        color: #000000;
       }
 
       .project-list {
         display: flex;
         flex-direction: column;
-        gap: 11px;
+        gap: 8px;
       }
 
-      .project-title {
-        font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
-        font-size: 9.7pt;
-        font-weight: 700;
-        line-height: 1.3;
-        color: #000000;
-      }
-
-      .project-desc {
+      .bullets {
         margin-top: 2px;
-        font-size: 8.6pt;
-        line-height: 1.38;
-        color: #4a4a4a;
-      }
-
-      .project-links {
-        margin-top: 2px;
-        font-size: 8.3pt;
-        line-height: 1.35;
-      }
-
-      .project-links a {
-        color: #111111;
-        font-style: italic;
-        text-decoration: underline;
-      }
-
-      .link-sep {
-        color: #4a4a4a;
-        margin: 0 5px;
-      }
-
-      .side-list {
-        list-style: none;
+        padding-left: 16px;
         display: flex;
         flex-direction: column;
-        gap: 7px;
-        font-size: 8.8pt;
-        line-height: 1.35;
-        color: #4a4a4a;
+        gap: 2px;
+        font-size: 9.4pt;
+        color: #1f1f1f;
       }
 
-      .side-text {
-        font-size: 8.8pt;
-        line-height: 1.42;
-        color: #4a4a4a;
+      .bullets code {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 8.6pt;
       }
 
-      .side-text + .side-text {
-        margin-top: 7px;
+      .lang-line {
+        font-size: 9.5pt;
+        color: #1f1f1f;
+      }
+
+      .lang-line strong {
+        color: #000000;
       }
     </style>
   </head>
   <body>
     <main class="page">
-      <header class="two-col">
-        <div>
-          <h1 class="name">Michael Lorenz B Bello</h1>
-          <p class="summary">
-            3rd year Computer Science student focused on Rust systems, Linux desktop tooling, and applied machine
-            learning, building verifiable software and practical AI workflows.
-          </p>
-        </div>
-
-        <div class="contact-block">
-          <div>Philippines (UTC+8)</div>
-          <div><a href="mailto:bellomichael964@gmail.com">bellomichael964@gmail.com</a></div>
-          <div><a href="https://github.com/Furina-star">github.com/Furina-star</a></div>
-          <div><a href="https://furina-star.github.io/">furina-star.github.io</a></div>
+      <header class="header">
+        <h1 class="name">Michael Lorenz B. Bello</h1>
+        <div class="role">Computer Science Student · Systems, Linux &amp; Applied AI</div>
+        <div class="contact">
+          <span>Philippines (UTC+8)</span>
+          <span class="sep">|</span>
+          <a href="mailto:bellomichael964@gmail.com">bellomichael964@gmail.com</a>
+          <span class="sep">|</span>
+          <a href="https://github.com/Furina-star">github.com/Furina-star</a>
+          <span class="sep">|</span>
+          <a href="https://furina-star.github.io/">furina-star.github.io</a>
         </div>
       </header>
 
-      <div class="two-col">
-        <div class="col-left">
-          <section>
-            <h2 class="section-label">Education</h2>
-            <div class="edu-entry">
-              <div class="serif-heading">
-                University of Northern Philippines, Vigan City — Bachelor of Science in Computer Science
-                <span class="edu-date">August 2023 – Present (<em>Expected 2027</em>)</span>
-              </div>
-            </div>
-          </section>
-
-          <section>
-            <h2 class="section-label">Projects</h2>
-            <div class="project-list">
-              <article>
-                <div class="project-title">fast-rs — Compile-time async web micro-framework in Rust</div>
-                <p class="project-desc">
-                  4-crate workspace with proc-macro routing, zero-copy httparse, OpenAPI /docs; 59,068 req/s vs. 4,392 req/s FastAPI
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/Furina-star/fast-rs">https://github.com/Furina-star/fast-rs</a>
-                </div>
-              </article>
-
-              <article>
-                <div class="project-title">ghview — Terminal GitHub contribution dashboard in Rust and Ratatui</div>
-                <p class="project-desc">
-                  Responsive terminal layout with local caching for instant startup, background refresh, and live Matugen themes
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/Furina-star/ghview">https://github.com/Furina-star/ghview</a>
-                </div>
-              </article>
-
-              <article>
-                <div class="project-title">python-rust-transpiler — Rust 2024 compiler for a typed Python-like subset</div>
-                <p class="project-desc">
-                  Indentation-aware lexer, positioned token spans, and structured diagnostics complete; parser and codegen next
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/Furina-star/python-rust-transpiler">https://github.com/Furina-star/python-rust-transpiler</a>
-                </div>
-              </article>
-
-              <article>
-                <div class="project-title">doodle-recognizer — Neural network built from scratch in pure NumPy</div>
-                <p class="project-desc">
-                  784-64-32-10 ANN trained on 50,000 Quick, Draw! sketches with 87.67% test accuracy and live Gradio demo
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/Furina-star/doodle-recognizer">https://github.com/Furina-star/doodle-recognizer</a>
-                </div>
-              </article>
-
-              <article>
-                <div class="project-title">house-price-regression — Two-phase scikit-learn regression pipeline</div>
-                <p class="project-desc">
-                  California Housing baseline followed by Ames Housing imputation, encoding, log transforms, and Lasso tuning
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/Furina-star/house-price-regression">https://github.com/Furina-star/house-price-regression</a>
-                </div>
-              </article>
-
-              <article>
-                <div class="project-title">hyprpage — Rust OS page-replacement simulator</div>
-                <p class="project-desc">
-                  Simulates FIFO, LRU, LFU, MFU, and OPT with Predict mode, Belady's anomaly scanner, and a 200,000-string Lab
-                </p>
-                <div class="project-links">
-                  <a href="https://github.com/Furina-star/hyprpage">https://github.com/Furina-star/hyprpage</a>
-                  <span class="link-sep">·</span>
-                  <a href="https://furina-star.github.io/hyprpage/">https://furina-star.github.io/hyprpage/</a>
-                </div>
-              </article>
-            </div>
-          </section>
+      <section class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="row-head">
+          <div>
+            <span class="item-title">University of Northern Philippines</span>
+            <span class="edu-sub"> — Bachelor of Science in Computer Science</span>
+          </div>
+          <span class="item-meta">Aug 2023 – Expected 2027</span>
         </div>
+        <div class="edu-sub"><strong>Honors:</strong> Academic Excellence Award (Silver), 2025–2026</div>
+        <div class="edu-sub">
+          <strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Operating Systems, Object-Oriented
+          Programming, Machine Learning
+        </div>
+      </section>
 
-        <aside class="col-right">
-          <section>
-            <h2 class="section-label">Skills</h2>
-            <ul class="side-list">
-              <li>Rust programming &amp; Systems</li>
-              <li>Python programming</li>
-              <li>Machine Learning &amp; Neural Networks</li>
-              <li>Data Analysis (scikit-learn, pandas, NumPy)</li>
-              <li>Linux &amp; Terminal UI (Ratatui)</li>
-              <li>Compilers &amp; Procedural Macros</li>
-              <li>Git &amp; GitHub</li>
+      <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-list">
+          <div><strong>Languages:</strong> Rust, Python, Java, Dart</div>
+          <div><strong>Systems &amp; Tooling:</strong> Tokio, Ratatui, Procedural Macros, FastAPI, Linux, Git, GitHub</div>
+          <div><strong>Machine Learning &amp; Data:</strong> NumPy, scikit-learn, pandas, Matplotlib, Gradio</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Projects</h2>
+        <div class="project-list">
+          <article>
+            <div class="row-head">
+              <div>
+                <span class="item-title">fast-rs</span>
+                <span class="item-stack"> | Rust, Tokio, Proc Macros, OpenAPI</span>
+              </div>
+              <span class="item-links">
+                <a href="https://github.com/Furina-star/fast-rs">GitHub</a>
+              </span>
+            </div>
+            <ul class="bullets">
+              <li>
+                Architected a compile-time FastAPI-inspired async web framework across 4 workspace crates featuring
+                procedural macro routing, zero-copy <code>httparse</code> extraction, and automatic OpenAPI
+                <code>/docs</code>.
+              </li>
+              <li>
+                Benchmarked 59,068 req/s (0.83 ms average latency) vs. 4,392 req/s Python FastAPI baseline (13.45×
+                throughput) under <code>oha</code> load testing.
+              </li>
             </ul>
-          </section>
+          </article>
 
-          <section>
-            <h2 class="section-label">Awards</h2>
-            <p class="side-text">Academic Excellence Award (Silver) University of Northern Philippines, 2025–2026</p>
-          </section>
+          <article>
+            <div class="row-head">
+              <div>
+                <span class="item-title">ghview</span>
+                <span class="item-stack"> | Rust, Ratatui, Linux</span>
+              </div>
+              <span class="item-links">
+                <a href="https://github.com/Furina-star/ghview">GitHub</a>
+              </span>
+            </div>
+            <ul class="bullets">
+              <li>
+                Built a responsive terminal GitHub contribution dashboard scaling cleanly from compact cards to full
+                multi-panel layouts by terminal width.
+              </li>
+              <li>
+                Implemented local caching at <code>~/.cache/ghview</code> for instant startup with background refresh
+                and live-reloaded Matugen theme support.
+              </li>
+            </ul>
+          </article>
 
-          <section>
-            <h2 class="section-label">Languages</h2>
-            <p class="side-text">Filipino (Native)</p>
-            <p class="side-text">English (Proficient)</p>
-          </section>
-        </aside>
-      </div>
+          <article>
+            <div class="row-head">
+              <div>
+                <span class="item-title">python-rust-transpiler</span>
+                <span class="item-stack"> | Rust 2024, Compilers</span>
+              </div>
+              <span class="item-links">
+                <a href="https://github.com/Furina-star/python-rust-transpiler">GitHub</a>
+              </span>
+            </div>
+            <ul class="bullets">
+              <li>
+                Implemented an indentation-aware lexer, positioned token spans, and structured compiler diagnostics for
+                a statically typed Python-like subset, preparing syntax analysis and code generation next.
+              </li>
+            </ul>
+          </article>
+
+          <article>
+            <div class="row-head">
+              <div>
+                <span class="item-title">doodle-recognizer</span>
+                <span class="item-stack"> | Python, NumPy, Gradio</span>
+              </div>
+              <span class="item-links">
+                <a href="https://github.com/Furina-star/doodle-recognizer">GitHub</a>
+              </span>
+            </div>
+            <ul class="bullets">
+              <li>
+                Engineered a 784→64→32→10 feedforward artificial neural network from scratch in pure NumPy with gradient
+                checking, L2 regularization, and early stopping.
+              </li>
+              <li>
+                Trained on 50,000 Google Quick, Draw! sketches across 10 classes, achieving 87.67% test accuracy (87.81%
+                validation) with a live Gradio drawing demo.
+              </li>
+            </ul>
+          </article>
+
+          <article>
+            <div class="row-head">
+              <div>
+                <span class="item-title">house-price-regression</span>
+                <span class="item-stack"> | Python, scikit-learn, pandas, Matplotlib</span>
+              </div>
+              <span class="item-links">
+                <a href="https://github.com/Furina-star/house-price-regression">GitHub</a>
+              </span>
+            </div>
+            <ul class="bullets">
+              <li>
+                Developed a two-phase regression pipeline progressing from California Housing EDA and baseline modeling
+                to Ames Housing missing-value imputation, categorical encoding, log transforms, and Lasso tuning.
+              </li>
+            </ul>
+          </article>
+
+          <article>
+            <div class="row-head">
+              <div>
+                <span class="item-title">hyprpage</span>
+                <span class="item-stack"> | Rust, OS Algorithms</span>
+              </div>
+              <span class="item-links">
+                <a href="https://furina-star.github.io/hyprpage/">Live Demo</a>
+                <span class="sep">·</span>
+                <a href="https://github.com/Furina-star/hyprpage">GitHub</a>
+              </span>
+            </div>
+            <ul class="bullets">
+              <li>
+                Built a Rust OS page-replacement simulator (FIFO, LRU, LFU, MFU, OPT) featuring Predict mode, Belady's
+                anomaly detection, and a 200,000-reference-string simulation Lab.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Languages</h2>
+        <div class="lang-line"><strong>Filipino</strong> (Native) &nbsp;·&nbsp; <strong>English</strong> (Proficient)</div>
+      </section>
     </main>
   </body>
 </html>
