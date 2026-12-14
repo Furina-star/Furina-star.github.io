@@ -6,7 +6,7 @@ import {
   toggleTheme,
   computeProjectFilter,
   createCopyFeedbackState,
-} from './state.js';
+} from './state.js?v=2';
 
 const root = document.documentElement;
 const EMAIL = 'bellomichael964@gmail.com';

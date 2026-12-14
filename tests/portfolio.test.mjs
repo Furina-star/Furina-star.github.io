@@ -13,10 +13,13 @@ function readRepoFile(relPath) {
   return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
 }
 
-// Extract linked local stylesheet paths from index.html.
+// Extract linked local stylesheet paths from index.html (stripping cache-busting query strings).
 function getLinkedStylesheets(html) {
   const matches = [...html.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]+href=["']([^"']+)["']/gi)];
-  return matches.map((m) => m[1]).filter((href) => !href.startsWith('http'));
+  return matches
+    .map((m) => m[1])
+    .filter((href) => !href.startsWith('http'))
+    .map((href) => href.split('?')[0]);
 }
 
 // Extract unique CSS #id selectors (ignoring hex colors and attribute values).
@@ -233,5 +236,29 @@ test('icon-only and interactive icon buttons include accessible aria-label', () 
   for (const tag of iconTargets) {
     const label = tag.match(/\baria-label=["']([^"']+)["']/i);
     assert.ok(label && label[1].trim().length > 0, `Icon control missing aria-label: ${tag}`);
+  }
+});
+
+test('all inline icon SVGs declare explicit width and height', () => {
+  const html = readRepoFile('index.html');
+  const iconSvgs = [...html.matchAll(/<svg\b[^>]*class=["'][^"']*\bicon\b[^"']*["'][^>]*>/gi)].map((m) => m[0]);
+
+  assert.ok(iconSvgs.length >= 15, `Expected at least 15 icon SVGs, found ${iconSvgs.length}`);
+  for (const svgTag of iconSvgs) {
+    assert.match(svgTag, /\bwidth=["']16["']/, `Icon SVG missing width="16": ${svgTag}`);
+    assert.match(svgTag, /\bheight=["']16["']/, `Icon SVG missing height="16": ${svgTag}`);
+  }
+});
+
+test('local CSS and JS assets in index.html carry cache-busting query versions', () => {
+  const html = readRepoFile('index.html');
+  const versionedAssets = [
+    /href=["']styles\/tokens\.css\?v=[^"']+["']/,
+    /href=["']styles\/main\.css\?v=[^"']+["']/,
+    /src=["']js\/main\.js\?v=[^"']+["']/,
+  ];
+
+  for (const pattern of versionedAssets) {
+    assert.match(html, pattern, `Expected cache-busting ?v= query string matching ${pattern}`);
   }
 });
